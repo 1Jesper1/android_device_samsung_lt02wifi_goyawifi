@@ -122,3 +122,7 @@ $(call inherit-product-if-exists, hardware/marvell/pxa-common/pxa-common.mk)
 # Recovery init script (USB configfs/adb) must be in the recovery ramdisk root
 PRODUCT_COPY_FILES += \
     device/samsung/lt02wifi/rootdir/etc/init.recovery.pxa988.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.pxa988.rc
+
+# Recovery sets PARAM valid_boot so S-Boot can leave recovery again
+PRODUCT_COPY_FILES += \
+    device/samsung/lt02wifi/rootdir/etc/lt02-validboot.sh:$(TARGET_COPY_OUT_RECOVERY)/root/sbin/lt02-validboot.sh
