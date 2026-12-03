@@ -1,0 +1,6 @@
+# SiRF GPS: let the GNSS service reach the UART and the power switch
+on boot
+    chown gps gps /dev/ttyS1
+    chmod 0660 /dev/ttyS1
+    chown gps gps /proc/driver/sirf
+    chmod 0660 /proc/driver/sirf

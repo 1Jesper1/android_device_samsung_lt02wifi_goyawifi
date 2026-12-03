@@ -9,3 +9,8 @@ etc/firmware/mrvl/sd8787_uapsta.bin:vendor/firmware/mrvl/sd8787_uapsta.bin
 
 # VPU - CODA7542 firmware, same PXA986 VPU as the SM-T110 (not a separate file in SM-T210 stock)
 vendor/firmware/goya-coda7542-vpu-fw.bin
+
+# GPS, from stock T210XXBOB1. In sirfgps.conf set UART_DRIVER=/dev/ttyS1 and CONTROL_PLANE=0 (csr.cpd.so crashes otherwise).
+lib/hw/gps.default.so:lib/hw/gps.sirf.so
+lib/hw/csr.cpd.so
+etc/sirfgps.conf
