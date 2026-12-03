@@ -44,3 +44,7 @@ $(INSTALLED_RECOVERYIMAGE_TARGET): $(recovery_ramdisk) $(LT02_TRIM_RAMDISK) $(re
 	$(hide) python3 $(LT02_TRIM_RAMDISK) $(recovery_ramdisk) $@.ramdisk
 	$(call build-lt02wifi-bootimg,$(recovery_kernel),$@.ramdisk,$@)
 	$(hide) $(call assert-max-image-size,$@,$(BOARD_RECOVERYIMAGE_PARTITION_SIZE),raw)
+
+# The kernel rule (re)installs the modules into vendor/lib/modules without declaring them: pack
+# /system only after it, or the image can miss the modules (Wi-Fi, Bluetooth).
+$(PRODUCT_OUT)/obj/PACKAGING/system_intermediates/system.img: $(PRODUCT_OUT)/obj/KERNEL_OBJ/arch/$(TARGET_KERNEL_ARCH)/boot/$(BOARD_KERNEL_IMAGE_NAME)
