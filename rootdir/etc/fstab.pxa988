@@ -1,7 +1,8 @@
 # Android fstab file for Marvell PXA988 / Samsung lt02wifi SM-T210 (Linux 4.19)
+# LineageOS 20.0 (Android 13).
 #
-# SM-T210 partition table on mmcblk0 (stock fstab.pxa988 / TWRP lt02).
-# TODO(lt02): confirm with ls -l /dev/block/platform/sdhci-pxav3.2/by-name
+# SM-T210 partitions on mmcblk0 (GPT names, /dev/block/by-name is created from
+# androidboot.boot_devices):
 #   p6  = EFS
 #   p7  = PARAM
 #   p9  = KERNEL   (12 MiB)
@@ -10,14 +11,20 @@
 #   p15 = CACHE
 #   p16 = HIDDEN   (preload, unused)
 #   p17 = USER
+#
+# /system is mounted by first-stage init (this file is also in the boot
+# ramdisk) and becomes the root (system.img has the system-as-root layout).
+# /data is not encrypted: Android 13 removed FDE (encryptable=footer), and a
+# device whose ro.product.first_api_level is below 29 may run without FBE.
+# Coming from 16.0, /data must be formatted.
 
-#<src>                                                          <mnt_point>  <type>  <mnt_flags and options>                                  <fs_mgr_flags>
-/dev/block/mmcblk0p14                                           /system      ext4    ro,barrier=1                                             wait
-/dev/block/mmcblk0p15                                           /cache       ext4    noatime,nosuid,nodev,barrier=1,data=ordered              wait,check
-/dev/block/mmcblk0p17                                           /data        f2fs    noatime,nosuid,nodev,discard,inline_xattr,inline_data,reserve_root=32768,resgid=1065,whint_mode=user-based  wait,check,encryptable=footer,length=-16384
-/dev/block/mmcblk0p6                                            /efs         ext4    ro,nosuid,nodev,noload,barrier=1                         wait
-/dev/block/mmcblk0p9                                            /boot        emmc    defaults                                                 defaults
-/dev/block/mmcblk0p10                                           /recovery    emmc    defaults                                                 defaults
-/devices/platform/soc/d4200000.axi/d4280000.sdh/mmc_host/mmc1*  auto         auto    defaults                                                 voldmanaged=sdcard1:auto,encryptable=userdata
-/devices/platform/soc/d4200000.axi/d4208000.usb*                auto         auto    defaults                                                 voldmanaged=usbdisk:auto
-/dev/block/zram0                                                none         swap    defaults                                                 zramsize=536870912,max_comp_streams=2
+#<src>                         <mnt_point>  <type>  <mnt_flags and options>                                  <fs_mgr_flags>
+/dev/block/by-name/SYSTEM      /system      ext4    ro,barrier=1                                             wait,first_stage_mount
+/dev/block/by-name/CACHE       /cache       ext4    noatime,nosuid,nodev,barrier=1,data=ordered              wait,check,formattable
+/dev/block/by-name/USER        /data        f2fs    noatime,nosuid,nodev,discard,inline_xattr,inline_data,reserve_root=32768,resgid=1065  wait,check,formattable
+/dev/block/by-name/EFS         /efs         ext4    ro,nosuid,nodev,noload,barrier=1                         wait
+/dev/block/by-name/KERNEL      /boot        emmc    defaults                                                 defaults
+/dev/block/by-name/RECOVERY    /recovery    emmc    defaults                                                 defaults
+/devices/platform/soc/d4200000.axi/d4280000.sdh/mmc_host/mmc1*  auto  auto  defaults                             voldmanaged=sdcard1:auto
+/devices/platform/soc/d4200000.axi/d4208000.usb*                auto  auto  defaults                             voldmanaged=usbdisk:auto
+/dev/block/zram0               none         swap    defaults                                                 zramsize=536870912,max_comp_streams=2
