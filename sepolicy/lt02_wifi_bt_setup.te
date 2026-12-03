@@ -5,7 +5,7 @@ init_daemon_domain(lt02_wifi_bt_setup)
 
 allow lt02_wifi_bt_setup vendor_shell_exec:file rx_file_perms;
 allow lt02_wifi_bt_setup vendor_toolbox_exec:file rx_file_perms;
-allow lt02_wifi_bt_setup { system_file vendor_file shell_exec toolbox_exec }:file rx_file_perms;
+allow lt02_wifi_bt_setup { vendor_file shell_exec toolbox_exec }:file rx_file_perms;
 allow lt02_wifi_bt_setup self:capability { chown fowner fsetid net_admin net_raw sys_module };
 
 # Load mwifiex.ko, mwifiex_sdio.ko, btmrvl.ko, btmrvl_sdio.ko
@@ -19,8 +19,6 @@ allow lt02_wifi_bt_setup vendor_data_file:file create_file_perms;
 allow lt02_wifi_bt_setup wpa_data_file:dir create_dir_perms;
 allow lt02_wifi_bt_setup wpa_data_file:file create_file_perms;
 allow lt02_wifi_bt_setup wpa_data_file:sock_file { getattr unlink };
-allow lt02_wifi_bt_setup bluetooth_data_file:dir create_dir_perms;
-allow lt02_wifi_bt_setup bluetooth_data_file:file create_file_perms;
 
 # Network interface provisioning (mlan0 -> wlan0, p2p0 creation) and rfkill permissions
 allow lt02_wifi_bt_setup self:udp_socket create_socket_perms;

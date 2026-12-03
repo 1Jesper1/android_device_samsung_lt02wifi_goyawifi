@@ -5,8 +5,6 @@ allow { surfaceflinger bootanim appdomain -isolated_app -ephemeral_app hal_graph
 allow { surfaceflinger bootanim appdomain -isolated_app -ephemeral_app hal_graphics_composer_default hal_graphics_allocator_default } sysfs_gpu:file r_file_perms;
 allow { surfaceflinger bootanim appdomain -isolated_app -ephemeral_app hal_graphics_composer_default hal_graphics_allocator_default } sysfs_gpu:lnk_file r_file_perms;
 
-# HWC (hwcomposer.pxa988): hotplug uevent socket, vndbinder, & sw_sync fence timeline
+# HWC (hwcomposer.pxa988): hotplug uevent socket, vndbinder,
 vndbinder_use(hal_graphics_composer_default)
 allow hal_graphics_composer_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
-allow hal_graphics_composer_default debugfs_sw_sync:dir r_dir_perms;
-allow hal_graphics_composer_default debugfs_sw_sync:file rw_file_perms;
