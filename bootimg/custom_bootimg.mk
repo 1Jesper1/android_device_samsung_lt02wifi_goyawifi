@@ -4,10 +4,12 @@
 # Packs zImage + DTB + FDT-tail initramfs + /chosen/bootargs for Samsung S-Boot.
 
 LT02_MKBOOTIMG := device/samsung/lt02wifi/bootimg/lt02wifi-mkbootimg.py
+# Android 13 blocks host tools not on its PATH allow-list: use the in-tree dtc tools.
+LT02_FDT_TOOLS := $(HOST_OUT_EXECUTABLES)/fdtget $(HOST_OUT_EXECUTABLES)/fdtput
 LT02_KERNEL_DTB := $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/arch/$(TARGET_KERNEL_ARCH)/boot/dts/$(TARGET_KERNEL_DTB)
 
 define build-lt02wifi-bootimg
-	$(hide) python3 $(LT02_MKBOOTIMG) \
+	$(hide) PATH=$(abspath $(HOST_OUT_EXECUTABLES)):$$PATH python3 $(LT02_MKBOOTIMG) \
 		--kernel $(1) \
 		--dtb $(LT02_KERNEL_DTB) \
 		--ramdisk $(2) \
@@ -21,18 +23,18 @@ define build-lt02wifi-bootimg
 		-o $(3)
 endef
 
-$(INSTALLED_BOOTIMAGE_TARGET): $(INTERNAL_BOOTIMAGE_FILES) $(LT02_MKBOOTIMG) $(MKBOOTIMG)
+$(INSTALLED_BOOTIMAGE_TARGET): $(INTERNAL_BOOTIMAGE_FILES) $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS) $(MKBOOTIMG)
 	$(call pretty,"Target boot image: $@")
 	$(call build-lt02wifi-bootimg,$(INSTALLED_KERNEL_TARGET),$(INSTALLED_RAMDISK_TARGET),$@)
 	$(hide) $(call assert-max-image-size,$@,$(BOARD_BOOTIMAGE_PARTITION_SIZE),raw)
 
 .PHONY: bootimage-nodeps
-bootimage-nodeps: $(LT02_MKBOOTIMG)
+bootimage-nodeps: $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS)
 	@echo "make $@: ignoring dependencies"
 	$(call build-lt02wifi-bootimg,$(INSTALLED_KERNEL_TARGET),$(INSTALLED_RAMDISK_TARGET),$(INSTALLED_BOOTIMAGE_TARGET))
 	$(hide) $(call assert-max-image-size,$(INSTALLED_BOOTIMAGE_TARGET),$(BOARD_BOOTIMAGE_PARTITION_SIZE),raw)
 
-$(INSTALLED_RECOVERYIMAGE_TARGET): $(recovery_ramdisk) $(recovery_kernel) $(RECOVERYIMAGE_EXTRA_DEPS) $(LT02_MKBOOTIMG)
+$(INSTALLED_RECOVERYIMAGE_TARGET): $(recovery_ramdisk) $(recovery_kernel) $(RECOVERYIMAGE_EXTRA_DEPS) $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS)
 	@echo "----- Making recovery image ------"
 	$(call build-lt02wifi-bootimg,$(recovery_kernel),$(recovery_ramdisk),$@)
 	$(hide) $(call assert-max-image-size,$@,$(BOARD_RECOVERYIMAGE_PARTITION_SIZE),raw)

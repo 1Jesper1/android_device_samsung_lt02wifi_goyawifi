@@ -7,6 +7,11 @@
 # Bring-up switch (LT02_BRINGUP): SELinux permissive + insecure ADB while true
 include device/samsung/lt02wifi/bringup.mk
 
+# LineageOS 20.0: vendor-lt02wifi still installs its ELF blobs (HALs, libs)
+# with PRODUCT_COPY_FILES. Allowed for bring-up; converting them to
+# cc_prebuilt_* modules is a follow-up.
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+
 # Architecture
 TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv7-a-neon
@@ -26,8 +31,12 @@ TARGET_KERNEL_SOURCE := kernel/samsung/lt02wifi
 TARGET_KERNEL_CONFIG := lt02wifi_android_defconfig
 TARGET_KERNEL_ARCH := arm
 BOARD_KERNEL_IMAGE_NAME := zImage
-# 20.0 builds the kernel with clang and the GCC 4.9 binutils, whose default
-# ld is gold; gold cannot parse the OVERLAY in arch/arm/kernel/vmlinux.lds.
+# 20.0 builds the kernel with clang. Its default LLVM binutils (LLVM=1
+# LLVM_IAS=1, ld.lld) fail on this 4.19 ARM tree (clang's assembler rejects
+# -Wa,-mfpu=softvfp+vfp and some entry-common.S instructions), so use the
+# GCC 4.9 binutils. Their default ld is gold, which cannot parse the OVERLAY
+# in arch/arm/kernel/vmlinux.lds, so use BFD ld (standalone build OK).
+TARGET_KERNEL_LLVM_BINUTILS := false
 TARGET_KERNEL_ADDITIONAL_FLAGS := LD=arm-linux-androideabi-ld.bfd
 TARGET_KERNEL_DTB := pxa986-samsung-lt02wifi.dtb
 
@@ -101,3 +110,11 @@ BOARD_SEPOLICY_DIRS += device/samsung/lt02wifi/sepolicy
 -include hardware/marvell/pxa-common/BoardConfigCommon.mk
 
 TARGET_OTA_ASSERT_DEVICE := lt02,lt02wifi
+
+# Device props (PRODUCT_PROPERTY_OVERRIDES / PRODUCT_VENDOR_PROPERTIES) go to vendor/build.prop,
+# which loads after system/build.prop and overrides it (e.g. dalvik.vm.dex2oat-Xmx).
+BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
+
+# Recovery ramdisk is 19 MB raw: gzip 9.7 MB makes recovery.img 14.8 MB > 12 MiB; xz 6.1 MB fits.
+# Kernel has CONFIG_RD_XZ=y. Also applies to the boot ramdisk.
+BOARD_RAMDISK_USE_XZ := true
