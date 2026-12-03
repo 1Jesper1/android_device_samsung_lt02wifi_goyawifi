@@ -5,8 +5,8 @@
 # genfscon sysfs /devices/platform/soc/.../2-006a/power_supply/smb358-charger u:object_r:sysfs_batteryinfo:s0
 
 # IIO BMC150 accelerometer (0x10) and magnetometer (0x12)
-genfscon sysfs /devices/platform/i2c-sensor/i2c-5/5-0010 u:object_r:sysfs_sensors:s0
-genfscon sysfs /devices/platform/i2c-sensor/i2c-5/5-0012 u:object_r:sysfs_sensors:s0
+genfscon sysfs /devices/platform/i2c-sensor/i2c-5/5-0011 u:object_r:sysfs_sensors:s0
+genfscon sysfs /devices/platform/i2c-sensor/i2c-5/5-0013 u:object_r:sysfs_sensors:s0
 genfscon sysfs /bus/iio/devices u:object_r:sysfs_sensors:s0
 
 # Devfreq (GC1000 GPU + LPDDR2 DDR)
