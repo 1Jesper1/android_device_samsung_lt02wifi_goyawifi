@@ -144,3 +144,11 @@ PRODUCT_COPY_FILES += \
 # Android 13: first-stage init mounts /system from the fstab in the ramdisk
 PRODUCT_COPY_FILES += \
     device/samsung/lt02wifi/rootdir/etc/fstab.pxa988:$(TARGET_COPY_OUT_RAMDISK)/fstab.pxa988
+
+# Enforce the VINTF manifest: without it every getService() of an undeclared HIDL version waits ~1 s
+# ("Potential race detected"); the Bluetooth stack asks for IBluetoothHci 1.1 first and aborts after 500 ms.
+PRODUCT_ENFORCE_VINTF_MANIFEST_OVERRIDE := true
+
+# FCM 3 requires a DRM HAL (checked once the VINTF manifest is enforced): software ClearKey
+PRODUCT_PACKAGES += \
+    android.hardware.drm@1.4-service.clearkey

@@ -23,7 +23,7 @@ define build-lt02wifi-bootimg
 		-o $(3)
 endef
 
-$(INSTALLED_BOOTIMAGE_TARGET): $(INTERNAL_BOOTIMAGE_FILES) $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS) $(MKBOOTIMG)
+$(INSTALLED_BOOTIMAGE_TARGET): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_RAMDISK_TARGET) $(LT02_KERNEL_DTB) $(INTERNAL_BOOTIMAGE_FILES) $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS) $(MKBOOTIMG)
 	$(call pretty,"Target boot image: $@")
 	$(call build-lt02wifi-bootimg,$(INSTALLED_KERNEL_TARGET),$(INSTALLED_RAMDISK_TARGET),$@)
 	$(hide) $(call assert-max-image-size,$@,$(BOARD_BOOTIMAGE_PARTITION_SIZE),raw)
@@ -34,7 +34,7 @@ bootimage-nodeps: $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS)
 	$(call build-lt02wifi-bootimg,$(INSTALLED_KERNEL_TARGET),$(INSTALLED_RAMDISK_TARGET),$(INSTALLED_BOOTIMAGE_TARGET))
 	$(hide) $(call assert-max-image-size,$(INSTALLED_BOOTIMAGE_TARGET),$(BOARD_BOOTIMAGE_PARTITION_SIZE),raw)
 
-$(INSTALLED_RECOVERYIMAGE_TARGET): $(recovery_ramdisk) $(recovery_kernel) $(RECOVERYIMAGE_EXTRA_DEPS) $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS)
+$(INSTALLED_RECOVERYIMAGE_TARGET): $(recovery_ramdisk) $(recovery_kernel) $(LT02_KERNEL_DTB) $(RECOVERYIMAGE_EXTRA_DEPS) $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS)
 	@echo "----- Making recovery image ------"
 	$(call build-lt02wifi-bootimg,$(recovery_kernel),$(recovery_ramdisk),$@)
 	$(hide) $(call assert-max-image-size,$@,$(BOARD_RECOVERYIMAGE_PARTITION_SIZE),raw)
