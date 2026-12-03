@@ -4,3 +4,12 @@ on boot
     chmod 0660 /dev/ttyS1
     chown gps gps /proc/driver/sirf
     chmod 0660 /proc/driver/sirf
+
+# The KitKat SiRF blob needs SSL_ctrl and androidGetTid from libshim_gps.
+service vendor.gnss_service /vendor/bin/hw/android.hardware.gnss@1.0-service
+    override
+    interface android.hardware.gnss@1.0::IGnss default
+    class hal
+    user gps
+    group system gps radio
+    setenv LD_PRELOAD /system/lib/libshim_gps.so
