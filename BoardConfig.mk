@@ -118,3 +118,6 @@ BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
 # Recovery ramdisk is 19 MB raw: gzip 9.7 MB makes recovery.img 14.8 MB > 12 MiB; xz 6.1 MB fits.
 # Kernel has CONFIG_RD_XZ=y. Also applies to the boot ramdisk.
 BOARD_RAMDISK_USE_XZ := true
+
+# / is read-only on 13: EFS is mounted at /mnt/vendor/efs, /efs kept as a symlink
+BOARD_ROOT_EXTRA_SYMLINKS := /mnt/vendor/efs:/efs
