@@ -90,3 +90,5 @@ BOARD_SEPOLICY_DIRS += device/samsung/lt02wifi/sepolicy
 
 # Common Marvell PXA platform rules
 -include hardware/marvell/pxa-common/BoardConfigCommon.mk
+
+TARGET_OTA_ASSERT_DEVICE := lt02,lt02wifi
