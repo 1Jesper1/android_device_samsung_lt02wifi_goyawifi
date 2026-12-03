@@ -23,6 +23,11 @@ define build-lt02wifi-bootimg
 		-o $(3)
 endef
 
+# The DTB is written by the kernel build as a side effect: without this rule a clean
+# tree fails with "missing and no known rule to make it".
+$(LT02_KERNEL_DTB): $(INSTALLED_KERNEL_TARGET)
+	$(hide) test -f $@ && touch $@
+
 $(INSTALLED_BOOTIMAGE_TARGET): $(INSTALLED_KERNEL_TARGET) $(INSTALLED_RAMDISK_TARGET) $(LT02_KERNEL_DTB) $(INTERNAL_BOOTIMAGE_FILES) $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS) $(MKBOOTIMG)
 	$(call pretty,"Target boot image: $@")
 	$(call build-lt02wifi-bootimg,$(INSTALLED_KERNEL_TARGET),$(INSTALLED_RAMDISK_TARGET),$@)
