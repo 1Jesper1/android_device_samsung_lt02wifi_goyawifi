@@ -1,12 +1,12 @@
-# Backlight (vx5b3d-backlight)
-genfscon sysfs /devices/platform/soc/d4000000.apb/d4010800.i2c/i2c-1/1-0064/backlight/vx5b3d-backlight u:object_r:sysfs_leds:s0
+# Backlight: TODO(lt02) TC35876x bridge at i2c-1/1-000f once its driver exists
 
-# Power Supply (88pm822-battery & smb328-charger)
-genfscon sysfs /devices/platform/soc/d4000000.apb/d4037000.i2c/i2c-2/2-0030/88pm822-battery/power_supply/battery u:object_r:sysfs_batteryinfo:s0
-genfscon sysfs /devices/platform/i2c-charger/i2c-6/6-0034/power_supply/smb328-charger u:object_r:sysfs_batteryinfo:s0
+# Power Supply: TODO(lt02) STC3115 gauge (i2c-6/6-0070) and SMB358 charger
+# TODO(lt02): SMB358 on TWSI2 (0x6a) once a driver exists
+# genfscon sysfs /devices/platform/soc/.../2-006a/power_supply/smb358-charger u:object_r:sysfs_batteryinfo:s0
 
-# IIO Accelerometer (bma255)
-genfscon sysfs /devices/platform/i2c-sensor/i2c-5/5-0018/iio:device1 u:object_r:sysfs_sensors:s0
+# IIO BMC150 accelerometer (0x10) and magnetometer (0x12)
+genfscon sysfs /devices/platform/i2c-sensor/i2c-5/5-0010 u:object_r:sysfs_sensors:s0
+genfscon sysfs /devices/platform/i2c-sensor/i2c-5/5-0012 u:object_r:sysfs_sensors:s0
 genfscon sysfs /bus/iio/devices u:object_r:sysfs_sensors:s0
 
 # Devfreq (GC1000 GPU + LPDDR2 DDR)
@@ -18,7 +18,7 @@ genfscon sysfs /devices/platform/etnaviv u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/soc/c0400000.gpu u:object_r:sysfs_gpu:s0
 genfscon sysfs /devices/platform/soc/d4200000.axi/d420b000.lcd-controller u:object_r:sysfs_gpu:s0
 
-# Wi-Fi SD8777 rfkill state
+# Wi-Fi SD8787 rfkill state
 genfscon sysfs /devices/platform/soc/d4200000.axi/d4280800.sdh/mmc_host/mmc2/mmc2:0001/mmc2:0001:1/ieee80211 u:object_r:sysfs_rfkill:s0
 genfscon sysfs /class/rfkill u:object_r:sysfs_rfkill:s0
 

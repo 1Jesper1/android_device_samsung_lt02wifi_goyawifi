@@ -1,18 +1,18 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Board-specific init rules for Samsung Galaxy Tab 3 Lite 7.0 (SM-T110 / goyawifi)
+# Board-specific init rules for Samsung Galaxy Tab 3 7.0 Wi-Fi (SM-T210 / lt02wifi)
 
 on early-init
     # Legacy by-name block symlinks for compatibility with TWRP & recovery tools
     mkdir /dev/block/platform/sdhci-pxav3.2 0755 root root
     mkdir /dev/block/platform/sdhci-pxav3.2/by-name 0755 root root
-    symlink /dev/block/mmcblk0p4 /dev/block/platform/sdhci-pxav3.2/by-name/EFS
-    symlink /dev/block/mmcblk0p8 /dev/block/platform/sdhci-pxav3.2/by-name/PARAM
-    symlink /dev/block/mmcblk0p9 /dev/block/platform/sdhci-pxav3.2/by-name/RECOVERY
-    symlink /dev/block/mmcblk0p10 /dev/block/platform/sdhci-pxav3.2/by-name/KERNEL
-    symlink /dev/block/mmcblk0p14 /dev/block/platform/sdhci-pxav3.2/by-name/CACHE
-    symlink /dev/block/mmcblk0p15 /dev/block/platform/sdhci-pxav3.2/by-name/SYSTEM
-    symlink /dev/block/mmcblk0p16 /dev/block/platform/sdhci-pxav3.2/by-name/USER
+    symlink /dev/block/mmcblk0p6 /dev/block/platform/sdhci-pxav3.2/by-name/EFS
+    symlink /dev/block/mmcblk0p7 /dev/block/platform/sdhci-pxav3.2/by-name/PARAM
+    symlink /dev/block/mmcblk0p10 /dev/block/platform/sdhci-pxav3.2/by-name/RECOVERY
+    symlink /dev/block/mmcblk0p9 /dev/block/platform/sdhci-pxav3.2/by-name/KERNEL
+    symlink /dev/block/mmcblk0p15 /dev/block/platform/sdhci-pxav3.2/by-name/CACHE
+    symlink /dev/block/mmcblk0p14 /dev/block/platform/sdhci-pxav3.2/by-name/SYSTEM
+    symlink /dev/block/mmcblk0p17 /dev/block/platform/sdhci-pxav3.2/by-name/USER
 
 on boot
     # Start wpa_supplicant without a pre-bound -i wlan0 so ISupplicant@1.1
