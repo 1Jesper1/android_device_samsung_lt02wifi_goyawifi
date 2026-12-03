@@ -34,8 +34,6 @@ BOARD_TAGS_OFFSET := 0x00000100
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_CMDLINE := console=ttyS0,115200n8 console=tty0 earlyprintk panic=5 printk.devkmsg=on firmware_class.path=/vendor/firmware androidboot.hardware=pxa988 androidboot.boot_devices=soc/d4200000.axi/d4281000.sdh androidboot.selinux=permissive
 BOARD_CUSTOM_BOOTIMG := true
-# 12 MiB KERNEL/RECOVERY partitions: LZMA ramdisks keep both images under the limit
-LZMA_RAMDISK_TARGETS := boot,recovery
 BOARD_CUSTOM_BOOTIMG_MK := device/samsung/lt02wifi/bootimg/custom_bootimg.mk
 
 # Partitions (verified from the SM-T210 PIT via heimdall print-pit)
