@@ -58,9 +58,14 @@ else
     chown bluetooth:bluetooth "$BT_CACHE"
 fi
 
+# Like the vendor kernel, keep the SDIO host powered while the SD8787 is in
+# use: with runtime PM the firmware fails to wake from power save.
+echo on > /sys/devices/platform/soc/d4200000.axi/d4280800.sdh/power/control
+
 # Load Wi-Fi driver (downloads mrvl/sd8787_uapsta.bin; the SM-T210 stock
 # WlanCalData_ext.conf is not in mwifiex cal_data format, so none is passed)
-insmod /vendor/lib/modules/mwifiex.ko
+# Auto deep sleep off: the firmware does not wake from it (Firmware wakeup failed)
+insmod /vendor/lib/modules/mwifiex.ko disable_auto_ds=1
 insmod /vendor/lib/modules/mwifiex_sdio.ko
 
 # rfkill0 is created by the mwifiex probe, so setting its ownership in the
