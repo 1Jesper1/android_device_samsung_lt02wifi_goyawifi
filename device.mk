@@ -118,3 +118,7 @@ PRODUCT_COPY_FILES += \
 # Include firmware-only vendor tree & common Marvell PXA HALs
 $(call inherit-product, vendor/samsung/lt02wifi/lt02wifi-vendor.mk)
 $(call inherit-product-if-exists, hardware/marvell/pxa-common/pxa-common.mk)
+
+# Recovery init script (USB configfs/adb) must be in the recovery ramdisk root
+PRODUCT_COPY_FILES += \
+    device/samsung/lt02wifi/rootdir/etc/init.recovery.pxa988.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.pxa988.rc
