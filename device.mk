@@ -161,3 +161,7 @@ PRODUCT_VENDOR_PROPERTIES += \
     bluetooth.profile.pan.panu.enabled=true \
     bluetooth.profile.pan.nap.enabled=true \
     bluetooth.profile.bas.client.enabled=true
+
+# Android 17: mandatory in the framework manifest, no longer pulled in for this product
+PRODUCT_PACKAGES += \
+    android.hidl.allocator@1.0-service
