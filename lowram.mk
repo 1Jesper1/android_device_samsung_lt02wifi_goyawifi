@@ -43,10 +43,13 @@ PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heaptargetutilization=0.75 \
     dalvik.vm.heapminfree=512k \
     dalvik.vm.heapmaxfree=8m \
-    dalvik.vm.dex2oat-Xmx=256m \
     dalvik.vm.dex2oat-threads=2 \
     dalvik.vm.boot-dex2oat-threads=2 \
     dalvik.vm.madvise-random=true
+
+# Vendor prop: overrides the 512m system default from default_art_config.mk
+PRODUCT_VENDOR_PROPERTIES += \
+    dalvik.vm.dex2oat-Xmx=256m
 
 # Build-time ART / dexpreopt optimizations (reduces /system & RAM footprint)
 PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
