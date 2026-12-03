@@ -163,3 +163,6 @@ PRODUCT_VENDOR_PROPERTIES += \
     bluetooth.profile.pan.panu.enabled=true \
     bluetooth.profile.pan.nap.enabled=true \
     bluetooth.profile.bas.client.enabled=true
+
+# Full Treble (ro.treble.enabled=true)
+PRODUCT_FULL_TREBLE_OVERRIDE := true
