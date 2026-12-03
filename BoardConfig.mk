@@ -32,7 +32,7 @@ BOARD_RAMDISK_OFFSET := 0x01000000
 BOARD_SECOND_OFFSET := 0x00f00000
 BOARD_TAGS_OFFSET := 0x00000100
 BOARD_KERNEL_PAGESIZE := 2048
-BOARD_KERNEL_CMDLINE := console=ttyS0,115200n8 console=tty0 earlyprintk panic=5 printk.devkmsg=on firmware_class.path=/vendor/firmware androidboot.hardware=pxa988 androidboot.boot_devices=soc/d4200000.axi/d4281000.sdh androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE := console=ttyS0,115200n8 console=tty0 earlyprintk quiet panic=5 printk.devkmsg=on firmware_class.path=/vendor/firmware androidboot.hardware=pxa988 androidboot.boot_devices=soc/d4200000.axi/d4281000.sdh androidboot.selinux=permissive
 BOARD_CUSTOM_BOOTIMG := true
 BOARD_CUSTOM_BOOTIMG_MK := device/samsung/lt02wifi/bootimg/custom_bootimg.mk
 
@@ -58,6 +58,12 @@ SF_PRIMARY_DISPLAY_ORIENTATION := 270
 TARGET_USES_HWC2 := true
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 USE_OPENGL_RENDERER := true
+
+# Boot animation: Lineage's frames with parts 1-4 interruptible ("p"), built
+# by device Android.mk. Stock "c" parts make bootanimation finish ~240-360
+# frames after the system is ready. Recursive '=': TARGET_OUT_INTERMEDIATES
+# is defined after BoardConfig.mk is read.
+TARGET_BOOTANIMATION = $(TARGET_OUT_INTERMEDIATES)/BOOTANIMATION_LT02/bootanimation.zip
 
 # Wi-Fi (Upstream mwifiex_sdio via cfg80211/nl80211)
 BOARD_WPA_SUPPLICANT_DRIVER := NL80211
