@@ -82,6 +82,7 @@ on boot
     chmod 0664 /sys/bus/iio/devices/iio:device1/sampling_frequency
 
 service charger /charger
+    user root
     class charger
     seclabel u:r:charger:s0
     stdio_to_kmsg

@@ -20,6 +20,7 @@ on boot
 service wpa_supplicant /vendor/bin/hw/wpa_supplicant \
     -O/data/vendor/wifi/wpa/sockets -puse_p2p_group_interface=1 \
     -g@android:wpa_wlan0
+    user root
     # Android 13: the supplicant is AIDL (the framework starts it through this interface)
     interface aidl android.hardware.wifi.supplicant.ISupplicant/default
     class main

@@ -18,5 +18,5 @@ PRODUCT_MODEL := SM-T210
 PRODUCT_CHARACTERISTICS := tablet
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRODUCT_NAME=lt02wifi \
-    TARGET_DEVICE=lt02wifi
+    DeviceProduct=lt02wifi \
+    DeviceName=lt02wifi
