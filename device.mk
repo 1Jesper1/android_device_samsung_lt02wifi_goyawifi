@@ -12,10 +12,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.radio.noril=true \
     ro.carrier=unknown
 
-# System properties
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
-    ro.adb.secure=0
-
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.product.first_api_level=28 \
     ro.sf.lcd_density=160 \
