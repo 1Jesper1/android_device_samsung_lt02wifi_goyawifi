@@ -67,10 +67,37 @@ static void wrapper_agps_init(AGpsCallbacks *callbacks) {
     flush_servers();
 }
 
+/*
+ * The blob also segfaults (CsrSchedMessagePut) in update_network_state when
+ * Wi-Fi connects. These calls are only network hints for assisted GPS, so
+ * they are not passed on.
+ */
+static AGpsRilInterface wrapped_ril;
+
+static void wrapper_network_state(int connected, int type, int roaming, const char *extra) {
+    (void)connected; (void)type; (void)roaming; (void)extra;
+}
+
+static void wrapper_network_availability(int available, const char *apn) {
+    (void)available; (void)apn;
+}
+
+static const void *wrap_ril(const void *ext) {
+    const AGpsRilInterface *real = ext;
+
+    memcpy(&wrapped_ril, ext,
+           real->size < sizeof(wrapped_ril) ? real->size : sizeof(wrapped_ril));
+    wrapped_ril.update_network_state = wrapper_network_state;
+    wrapped_ril.update_network_availability = wrapper_network_availability;
+    return &wrapped_ril;
+}
+
 static const void *wrapper_get_extension(const char *name) {
     const void *ext = real_get_extension(name);
 
-    if (!ext || strcmp(name, AGPS_INTERFACE)) return ext;
+    if (!ext) return ext;
+    if (!strcmp(name, AGPS_RIL_INTERFACE)) return wrap_ril(ext);
+    if (strcmp(name, AGPS_INTERFACE)) return ext;
     real_agps = ext;
     memcpy(&wrapped_agps, ext,
            real_agps->size < sizeof(wrapped_agps) ? real_agps->size : sizeof(wrapped_agps));
