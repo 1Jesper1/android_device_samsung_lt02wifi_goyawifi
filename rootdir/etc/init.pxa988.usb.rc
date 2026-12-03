@@ -38,7 +38,9 @@ on boot
     setprop sys.usb.controller ci_hdrc.0
     setprop sys.usb.configfs 1
 
-on boot && property:ro.debuggable=1
+# Force ADB back on at every boot only on bring-up builds (unauthenticated
+# ADB). Otherwise respect the user's "USB debugging" setting.
+on boot && property:ro.debuggable=1 && property:ro.adb.secure=0
     setprop persist.sys.usb.config adb
     setprop sys.usb.config adb
 
