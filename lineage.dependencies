@@ -1,0 +1,18 @@
+[
+  {
+    "repository": "android_kernel_samsung_lt02wifi",
+    "target_path": "kernel/samsung/lt02wifi",
+    "branch": "lineage-16.0"
+  },
+  {
+    "repository": "android_vendor_samsung_lt02wifi",
+    "target_path": "vendor/samsung/lt02wifi",
+    "branch": "lineage-16.0"
+  },
+  {
+    "remote": "github",
+    "repository": "samsung-goya/android_hardware_marvell_pxa-common",
+    "target_path": "hardware/marvell/pxa-common",
+    "branch": "lineage-16.0"
+  }
+]
