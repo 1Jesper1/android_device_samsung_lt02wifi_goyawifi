@@ -1,19 +1,27 @@
+<!--
+  SM-T210 (lt02wifi), 88PM805 + 88PM800 class D.
+  Volume steps are 0.5 dB, 91 = 0 dB. Vendor audio_gain_config.xml uses a
+  fixed codec gain (Android scales in software): speaker VOL_SEL_3 0xb7
+  (step 91), headphone VOL_SEL_1/2 0xa2 (step 70). The kernel clamps to the
+  same limits (marvell,spk-max-volume / marvell,hp-max-volume in the DTS).
+  The codec itself picks speaker or headphone from the jack state.
+-->
 <mixer>
   <ctl name="Speaker Playback Switch" value="0" />
-  <ctl name="Speaker Playback Volume" value="75" />
+  <ctl name="Speaker Playback Volume" value="91" />
   <ctl name="Headphone Playback Switch" value="0" />
-  <ctl name="Headphone Playback Volume" value="75" />
-  <ctl name="Capture Source" value="Mic 1" />
+  <ctl name="Headphone Playback Volume" value="70" />
+  <ctl name="Capture Source" value="Built-in Mic" />
   <ctl name="Mic Capture Volume" value="24" />
 
   <path name="speaker">
     <ctl name="Speaker Playback Switch" value="1" />
-    <ctl name="Speaker Playback Volume" value="75" />
+    <ctl name="Speaker Playback Volume" value="91" />
   </path>
 
   <path name="headphones">
     <ctl name="Headphone Playback Switch" value="1" />
-    <ctl name="Headphone Playback Volume" value="75" />
+    <ctl name="Headphone Playback Volume" value="70" />
   </path>
 
   <path name="headphone">
@@ -26,7 +34,7 @@
   </path>
 
   <path name="builtin-mic">
-    <ctl name="Capture Source" value="Mic 1" />
+    <ctl name="Capture Source" value="Built-in Mic" />
     <ctl name="Mic Capture Volume" value="24" />
   </path>
 
