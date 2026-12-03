@@ -32,12 +32,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.lcd_density=160 \
     ro.sf.hwrotation=270 \
     ro.minui.default_rotation=ROTATION_LEFT \
-    hal.camera.0=0,90 \
-    hal.camera.1=1,270 \
     ro.opengles.version=131072 \
     hwc.drm.device=/dev/dri/card1 \
     wifi.interface=wlan0 \
-    ro.sys.sdcardfs=true \
     ro.config.zram=true
 
 # Low-RAM, ART/dexopt, LMKD, and Dalvik heap optimizations (~962 MiB usable RAM + 96 MiB CMA)
@@ -62,7 +59,6 @@ PRODUCT_PACKAGES += \
 
 # Camera app
 PRODUCT_PACKAGES += \
-    Snap
 
 # Rootdir & Init scripts
 PRODUCT_PACKAGES += \
@@ -94,7 +90,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
     frameworks/native/data/etc/android.hardware.audio.output.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.output.xml \
-    frameworks/native/data/etc/android.hardware.camera.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.xml \
     frameworks/native/data/etc/android.software.app_widgets.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.app_widgets.xml
 
 # Audio configuration
@@ -148,3 +143,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/gps/lt02-gps.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/lt02-gps.rc \
     frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml
+
+# Android 13: first-stage init mounts /system from the fstab in the ramdisk
+PRODUCT_COPY_FILES += \
+    device/samsung/lt02wifi/rootdir/etc/fstab.pxa988:$(TARGET_COPY_OUT_RAMDISK)/fstab.pxa988

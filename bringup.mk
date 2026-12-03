@@ -18,3 +18,7 @@
 #
 # To leave bring-up mode, flip this one line (or export LT02_BRINGUP=false).
 LT02_BRINGUP ?= true
+
+# Camera: the pxa-common HAL is HAL1, which Android 13 dropped. Off until a
+# HAL3 port exists. Read by pxa-common.mk and pxa-common/Android.mk.
+PXA_COMMON_HAS_CAMERA ?= false
