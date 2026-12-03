@@ -5,7 +5,8 @@
 # Screen & Density
 PRODUCT_AAPT_CONFIG := normal large xlarge mdpi hdpi
 PRODUCT_AAPT_PREF_CONFIG := mdpi
-DEVICE_PACKAGE_OVERLAYS += device/samsung/lt02wifi/overlay
+# PRODUCT_ (not DEVICE_) so that these win over the vendor/lineage tablet overlays
+PRODUCT_PACKAGE_OVERLAYS += device/samsung/lt02wifi/overlay
 
 # Wi-Fi only tablet (no RIL / telephony)
 PRODUCT_PROPERTY_OVERRIDES += \
