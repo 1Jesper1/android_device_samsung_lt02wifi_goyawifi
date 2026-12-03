@@ -1,0 +1,11 @@
+# Firmware only: no proprietary userspace runs on the Linux 4.19 stack.
+#
+# Extract in two passes (-n keeps the first pass when running the second):
+#   ./extract-files.sh -s "Wi-Fi" <SM-T210 stock KitKat /system dir, or omit for adb>
+#   ./extract-files.sh -n -s "VPU" <goyawifi LineageOS 16.0 /system dir>
+
+# Wi-Fi - SD8787 Wi-Fi/BT combo firmware, SM-T210 stock /system
+etc/firmware/mrvl/sd8787_uapsta.bin:vendor/firmware/mrvl/sd8787_uapsta.bin
+
+# VPU - CODA7542 firmware, same PXA986 VPU as the SM-T110 (not a separate file in SM-T210 stock)
+vendor/firmware/goya-coda7542-vpu-fw.bin
