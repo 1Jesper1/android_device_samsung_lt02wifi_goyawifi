@@ -165,3 +165,7 @@ PRODUCT_VENDOR_PROPERTIES += \
 # Android 17: mandatory in the framework manifest, no longer pulled in for this product
 PRODUCT_PACKAGES += \
     android.hidl.allocator@1.0-service
+
+# The build extracts the kernel's config with the prebuilt xz, which cannot read our ARM-BCJ xz zImage.
+# Skip the kernel-config part of the VINTF check (there is no FCM requirement file for 4.19 at level 7 here).
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
