@@ -42,8 +42,6 @@ LT02_KERNEL_GCC := $(abspath prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4
 TARGET_KERNEL_ADDITIONAL_FLAGS := CROSS_COMPILE=$(LT02_KERNEL_GCC) LLVM_IAS=0 LD=$(LT02_KERNEL_GCC)ld.bfd \
     AR=$(LT02_KERNEL_GCC)ar NM=$(LT02_KERNEL_GCC)nm OBJCOPY=$(LT02_KERNEL_GCC)objcopy \
     OBJDUMP=$(LT02_KERNEL_GCC)objdump STRIP=$(LT02_KERNEL_GCC)strip
-# A17 clang emits DWARF 5, which the GNU assembler 2.27 rejects (opt-arm.o: "file number 1 already allocated").
-TARGET_KERNEL_ADDITIONAL_FLAGS += KCFLAGS=-gdwarf-4
 # ro.product.first_api_level=28 (device.mk) duplicates the build default 10000; the later one wins at boot.
 BUILD_BROKEN_DUP_SYSPROP := true
 # vendor/lineage would otherwise append LD=ld.lld after the flags above.
@@ -106,6 +104,10 @@ DEVICE_MANIFEST_FILE := device/samsung/lt02wifi/manifest.xml
 # Dexpreopt: Pre-optimize boot image, system server, and system apps
 WITH_DEXPREOPT := true
 WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := false
+WITH_DEXPREOPT_DEBUG_INFO := false
+# read-only /system: no journal, no reserved blocks (A17 is tight in the 1438 MB partition)
+BOARD_SYSTEMIMAGE_JOURNAL_SIZE := 0
+BOARD_SYSTEMIMAGE_EXTFS_RSV_PCT := 0
 
 # Charger (LPM off-mode charging) & Recovery UI pixel format
 BOARD_CHARGER_ENABLE_SUSPEND := true
