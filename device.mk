@@ -12,10 +12,21 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.radio.noril=true \
     ro.carrier=unknown
 
-# System properties
+# Bring-up switch (LT02_BRINGUP), shared with BoardConfig.mk
+include device/samsung/lt02wifi/bringup.mk
+
+# Bring-up only: unauthenticated ADB, enabled on USB by default. Otherwise the
+# LineageOS build type decides ro.adb.secure, and the build system already
+# enables ADB by default on debuggable (eng/userdebug) builds.
+ifeq ($(LT02_BRINGUP),true)
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
     ro.adb.secure=0
 
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.sys.usb.config=adb
+endif
+
+# System properties
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.product.first_api_level=28 \
     ro.sf.lcd_density=160 \
@@ -24,7 +35,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     hal.camera.0=0,90 \
     ro.opengles.version=131072 \
     hwc.drm.device=/dev/dri/card1 \
-    persist.sys.usb.config=adb \
     wifi.interface=wlan0 \
     ro.sys.sdcardfs=true \
     ro.config.zram=true

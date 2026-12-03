@@ -4,6 +4,9 @@
 # SoC: Marvell PXA986 (PXA988 family, dual Cortex-A9 r3p0)
 # Kernel: Linux 4.19.325 LTS
 
+# Bring-up switch (LT02_BRINGUP): SELinux permissive + insecure ADB while true
+include device/samsung/lt02wifi/bringup.mk
+
 # Architecture
 TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv7-a-neon
@@ -32,7 +35,10 @@ BOARD_RAMDISK_OFFSET := 0x01000000
 BOARD_SECOND_OFFSET := 0x00f00000
 BOARD_TAGS_OFFSET := 0x00000100
 BOARD_KERNEL_PAGESIZE := 2048
-BOARD_KERNEL_CMDLINE := console=ttyS0,115200n8 console=tty0 earlyprintk panic=5 printk.devkmsg=on firmware_class.path=/vendor/firmware androidboot.hardware=pxa988 androidboot.boot_devices=soc/d4200000.axi/d4281000.sdh androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE := console=ttyS0,115200n8 console=tty0 earlyprintk panic=5 printk.devkmsg=on firmware_class.path=/vendor/firmware androidboot.hardware=pxa988 androidboot.boot_devices=soc/d4200000.axi/d4281000.sdh
+ifeq ($(LT02_BRINGUP),true)
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+endif
 BOARD_CUSTOM_BOOTIMG := true
 BOARD_CUSTOM_BOOTIMG_MK := device/samsung/lt02wifi/bootimg/custom_bootimg.mk
 
