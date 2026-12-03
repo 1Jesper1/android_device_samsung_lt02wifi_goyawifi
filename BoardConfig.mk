@@ -26,6 +26,9 @@ TARGET_KERNEL_SOURCE := kernel/samsung/lt02wifi
 TARGET_KERNEL_CONFIG := lt02wifi_android_defconfig
 TARGET_KERNEL_ARCH := arm
 BOARD_KERNEL_IMAGE_NAME := zImage
+# 20.0 builds the kernel with clang and the GCC 4.9 binutils, whose default
+# ld is gold; gold cannot parse the OVERLAY in arch/arm/kernel/vmlinux.lds.
+TARGET_KERNEL_ADDITIONAL_FLAGS := LD=arm-linux-androideabi-ld.bfd
 TARGET_KERNEL_DTB := pxa986-samsung-lt02wifi.dtb
 
 # Boot Image & Custom S-Boot FDT-Tail Packer
