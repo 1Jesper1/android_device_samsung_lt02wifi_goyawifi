@@ -18,7 +18,7 @@ on property:sys.usb.config=none && property:sys.usb.configfs=1
     setprop sys.usb.ffs.ready 0
     setprop sys.usb.state ${sys.usb.config}
 
-service lt02-validboot /sbin/sh /sbin/lt02-validboot.sh
+service lt02-validboot /system/bin/sh /sbin/lt02-validboot.sh
     user root
     oneshot
     seclabel u:r:recovery:s0
