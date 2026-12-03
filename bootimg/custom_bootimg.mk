@@ -7,6 +7,10 @@ LT02_MKBOOTIMG := device/samsung/lt02wifi/bootimg/lt02wifi-mkbootimg.py
 # Android 13 blocks host tools not on its PATH allow-list: use the in-tree dtc tools.
 LT02_FDT_TOOLS := $(HOST_OUT_EXECUTABLES)/fdtget $(HOST_OUT_EXECUTABLES)/fdtput
 LT02_KERNEL_DTB := $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/arch/$(TARGET_KERNEL_ARCH)/boot/dts/$(TARGET_KERNEL_DTB)
+# The DTB is a side product of the kernel rule (make dtbs). A17 ninja needs a declared rule
+# (20.0 only worked because a stale DTB was on disk).
+$(LT02_KERNEL_DTB): $(TARGET_PREBUILT_INT_KERNEL)
+	$(hide) test -f $@ && touch $@
 
 define build-lt02wifi-bootimg
 	$(hide) PATH=$(abspath $(HOST_OUT_EXECUTABLES)):$$PATH python3 $(LT02_MKBOOTIMG) \
