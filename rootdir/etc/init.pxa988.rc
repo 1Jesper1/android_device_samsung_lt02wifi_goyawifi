@@ -9,6 +9,12 @@ import /init.lt02wifi.rc
 on early-init
     symlink /dev/urandom /dev/hw_random
 
+# No metadata partition. aconfigd (flag storage) fails without a writable /metadata, and
+# system_server then crashes on unknown feature flags. Must run before aconfigd.rc early-init.
+on early-init
+    mount tmpfs tmpfs /metadata nodev noexec nosuid mode=0771,uid=0,gid=1000
+    restorecon /metadata
+
 on early-init
     # Mount debugfs & initialize tracefs permissions early (before /system is mounted)
     mount debugfs debugfs /sys/kernel/debug

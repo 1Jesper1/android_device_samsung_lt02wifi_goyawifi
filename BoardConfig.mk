@@ -144,3 +144,5 @@ BOARD_RAMDISK_USE_XZ := true
 
 # / is read-only on 13: EFS is mounted at /mnt/vendor/efs, /efs kept as a symlink
 BOARD_ROOT_EXTRA_SYMLINKS := /mnt/vendor/efs:/efs
+# Android 17 aconfigd needs /metadata; there is no such partition (tmpfs, init.pxa988.rc)
+BOARD_ROOT_EXTRA_FOLDERS += metadata

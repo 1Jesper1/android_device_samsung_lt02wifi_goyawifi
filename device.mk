@@ -132,6 +132,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     gps.pxa988 \
     libshim_gps \
+    libstdc++_vendor \
     android.hardware.gnss@1.0-impl \
     android.hardware.gnss@1.0-service.lt02
 
