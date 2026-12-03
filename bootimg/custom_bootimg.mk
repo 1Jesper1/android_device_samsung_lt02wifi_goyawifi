@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Custom boot.img / recovery.img packer for Samsung Galaxy Tab 3 Lite 7.0 (goyawifi).
+# Custom boot.img / recovery.img packer for Samsung Galaxy Tab 3 Lite 7.0 (lt02wifi).
 # Packs zImage + DTB + FDT-tail initramfs + /chosen/bootargs for Samsung S-Boot.
 
-GOYA_MKBOOTIMG := device/samsung/goyawifi/bootimg/goyawifi-mkbootimg.py
-GOYA_KERNEL_DTB := $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/arch/$(TARGET_KERNEL_ARCH)/boot/dts/$(TARGET_KERNEL_DTB)
+LT02_MKBOOTIMG := device/samsung/lt02wifi/bootimg/lt02wifi-mkbootimg.py
+LT02_KERNEL_DTB := $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/arch/$(TARGET_KERNEL_ARCH)/boot/dts/$(TARGET_KERNEL_DTB)
 
-define build-goyawifi-bootimg
-	$(hide) python3 $(GOYA_MKBOOTIMG) \
+define build-lt02wifi-bootimg
+	$(hide) python3 $(LT02_MKBOOTIMG) \
 		--kernel $(1) \
-		--dtb $(GOYA_KERNEL_DTB) \
+		--dtb $(LT02_KERNEL_DTB) \
 		--ramdisk $(2) \
 		--cmdline "$(INTERNAL_KERNEL_CMDLINE)" \
 		--base $(BOARD_KERNEL_BASE) \
@@ -21,18 +21,18 @@ define build-goyawifi-bootimg
 		-o $(3)
 endef
 
-$(INSTALLED_BOOTIMAGE_TARGET): $(INTERNAL_BOOTIMAGE_FILES) $(GOYA_MKBOOTIMG) $(MKBOOTIMG)
+$(INSTALLED_BOOTIMAGE_TARGET): $(INTERNAL_BOOTIMAGE_FILES) $(LT02_MKBOOTIMG) $(MKBOOTIMG)
 	$(call pretty,"Target boot image: $@")
-	$(call build-goyawifi-bootimg,$(INSTALLED_KERNEL_TARGET),$(INSTALLED_RAMDISK_TARGET),$@)
+	$(call build-lt02wifi-bootimg,$(INSTALLED_KERNEL_TARGET),$(INSTALLED_RAMDISK_TARGET),$@)
 	$(hide) $(call assert-max-image-size,$@,$(BOARD_BOOTIMAGE_PARTITION_SIZE),raw)
 
 .PHONY: bootimage-nodeps
-bootimage-nodeps: $(GOYA_MKBOOTIMG)
+bootimage-nodeps: $(LT02_MKBOOTIMG)
 	@echo "make $@: ignoring dependencies"
-	$(call build-goyawifi-bootimg,$(INSTALLED_KERNEL_TARGET),$(INSTALLED_RAMDISK_TARGET),$(INSTALLED_BOOTIMAGE_TARGET))
+	$(call build-lt02wifi-bootimg,$(INSTALLED_KERNEL_TARGET),$(INSTALLED_RAMDISK_TARGET),$(INSTALLED_BOOTIMAGE_TARGET))
 	$(hide) $(call assert-max-image-size,$(INSTALLED_BOOTIMAGE_TARGET),$(BOARD_BOOTIMAGE_PARTITION_SIZE),raw)
 
-$(INSTALLED_RECOVERYIMAGE_TARGET): $(recovery_ramdisk) $(recovery_kernel) $(RECOVERYIMAGE_EXTRA_DEPS) $(GOYA_MKBOOTIMG)
+$(INSTALLED_RECOVERYIMAGE_TARGET): $(recovery_ramdisk) $(recovery_kernel) $(RECOVERYIMAGE_EXTRA_DEPS) $(LT02_MKBOOTIMG)
 	@echo "----- Making recovery image ------"
-	$(call build-goyawifi-bootimg,$(recovery_kernel),$(recovery_ramdisk),$@)
+	$(call build-lt02wifi-bootimg,$(recovery_kernel),$(recovery_ramdisk),$@)
 	$(hide) $(call assert-max-image-size,$@,$(BOARD_RECOVERYIMAGE_PARTITION_SIZE),raw)

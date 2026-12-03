@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""SM-T110 image packer compatible with boot-deploy's pxa-mkbootimg CLI.
+"""SM-T210 (lt02wifi) image packer, derived from the SM-T110 one, compatible with boot-deploy's pxa-mkbootimg CLI.
 
 Samsung ignores boot.img cmdline and supplies a fixed low initrd address.
 Carry the distro command line and initramfs through standard DT /chosen
@@ -22,16 +22,16 @@ def make_payload(kernel,dtb,ramdisk,cmdline,load,fdt_tail_ramdisk=False):
  assert struct.unpack_from('>I',dtb,4)[0]==len(dtb),'unexpected DTB length'
  assert ramdisk and len(cmdline.encode())<1024,'empty initramfs or oversized ARM command line'
  assert not any(v.startswith('initrd=') for v in cmdline.split()),'use DT initrd properties, not fixed initrd= arguments'
- with tempfile.TemporaryDirectory(prefix='goyawifi-boot-') as tmp:
+ with tempfile.TemporaryDirectory(prefix='lt02wifi-boot-') as tmp:
   path=Path(tmp)/'board.dtb';path.write_bytes(dtb)
   compatible=subprocess.check_output(['fdtget',str(path),'/','compatible']).decode().split()
-  assert 'samsung,goyawifi' in compatible,'image packer is only for the SM-T110'
+  assert 'samsung,lt02wifi' in compatible,'image packer is only for the SM-T210'
   subprocess.run(['fdtput','-p','-t','s',str(path),'/chosen','bootargs',cmdline],check=True)
   if not fdt_tail_ramdisk:
    dtb_bytes=path.read_bytes()
    assert subprocess.check_output(['fdtget',str(path),'/chosen','bootargs']).decode().strip()==cmdline
    return kernel+dtb_bytes,{'initrd_bytes':len(ramdisk),'fdt_bytes':len(dtb_bytes),'layout':'zImage + appended DTB (/chosen/bootargs) + standard Android ramdisk slot'}
-  subprocess.run(['fdtput','-p','-t','x',str(path),'/chosen','samsung,goyawifi-initrd-size',f'{len(ramdisk):x}'],check=True)
+  subprocess.run(['fdtput','-p','-t','x',str(path),'/chosen','samsung,lt02wifi-initrd-size',f'{len(ramdisk):x}'],check=True)
   for prop in ['linux,initrd-start','linux,initrd-end']:
    subprocess.run(['fdtput','-p','-t','x',str(path),'/chosen',prop,'0'],check=True)
   size=path.stat().st_size;gap=4096;start=load+len(kernel)+size+gap;end=start+len(ramdisk)
@@ -69,7 +69,7 @@ def main():
  rd=empty_cpio() if a.fdt_tail_ramdisk else ramdisk_bytes
  h=bytearray(a.pagesize);h[:8]=b'ANDROID!'
  struct.pack_into('<10I',h,8,len(payload),a.base+a.kernel_offset,len(rd),a.base+a.ramdisk_offset,0,a.base+a.second_offset,a.base+a.tags_offset,a.pagesize,0,0)
- h[48:56]=b'goyawifi';cl=a.cmdline.encode();h[64:64+min(len(cl),512)]=cl[:512]
+ h[48:56]=b'lt02wifi';cl=a.cmdline.encode();h[64:64+min(len(cl),512)]=cl[:512]
  if len(cl)>512:h[608:608+len(cl)-512]=cl[512:]
  digest=hashlib.sha1()
  for blob in [payload,rd,b'']:digest.update(blob);digest.update(struct.pack('<I',len(blob)))

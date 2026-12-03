@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Device configuration for Samsung Galaxy Tab 3 Lite 7.0 Wi-Fi (SM-T110 / goyawifi)
+# Device configuration for Samsung Galaxy Tab 3 7.0 Wi-Fi (SM-T210 / lt02wifi)
 
 # Screen & Density
 PRODUCT_AAPT_CONFIG := normal large xlarge mdpi hdpi
 PRODUCT_AAPT_PREF_CONFIG := mdpi
-DEVICE_PACKAGE_OVERLAYS += device/samsung/goyawifi/overlay
+DEVICE_PACKAGE_OVERLAYS += device/samsung/lt02wifi/overlay
 
 # Wi-Fi only tablet (no RIL / telephony)
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -30,9 +30,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.config.zram=true
 
 # Low-RAM, ART/dexopt, LMKD, and Dalvik heap optimizations (~962 MiB usable RAM + 96 MiB CMA)
-$(call inherit-product, device/samsung/goyawifi/lowram.mk)
+$(call inherit-product, device/samsung/lt02wifi/lowram.mk)
 
-# Health HAL & Off-mode charger (uses standard 4.19 power_supply: battery + smb328-charger)
+# Health HAL & Off-mode charger (standard 4.19 power_supply; TODO(lt02): SMB358 charger + STC3115 gauge drivers)
 PRODUCT_PACKAGES += \
     android.hardware.health@2.0-impl \
     android.hardware.health@2.0-service \
@@ -58,17 +58,17 @@ PRODUCT_PACKAGES += \
     fstab.pxa988 \
     init.pxa988.rc \
     init.pxa988.usb.rc \
-    init.goyawifi.rc \
+    init.lt02wifi.rc \
     init.recovery.pxa988.rc \
     ueventd.pxa988.rc \
-    init.goyawifi.wifi_bt.sh
+    init.lt02wifi.wifi_bt.sh
 
 # Input keylayouts & touchscreen IDC
 PRODUCT_COPY_FILES += \
-    device/samsung/goyawifi/configs/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl \
-    device/samsung/goyawifi/configs/keylayout/88pm80x_on.kl:system/usr/keylayout/88pm80x_on.kl \
-    device/samsung/goyawifi/configs/keylayout/Zinitix_Capacitive_TouchScreen.kl:system/usr/keylayout/Zinitix_Capacitive_TouchScreen.kl \
-    device/samsung/goyawifi/configs/idc/Zinitix_Capacitive_TouchScreen.idc:system/usr/idc/Zinitix_Capacitive_TouchScreen.idc
+    device/samsung/lt02wifi/configs/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl \
+    device/samsung/lt02wifi/configs/keylayout/88pm80x_on.kl:system/usr/keylayout/88pm80x_on.kl \
+    device/samsung/lt02wifi/configs/keylayout/Zinitix_Capacitive_TouchScreen.kl:system/usr/keylayout/Zinitix_Capacitive_TouchScreen.kl \
+    device/samsung/lt02wifi/configs/idc/Zinitix_Capacitive_TouchScreen.idc:system/usr/idc/Zinitix_Capacitive_TouchScreen.idc
 
 # Hardware feature permissions
 PRODUCT_COPY_FILES += \
@@ -79,6 +79,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
+    frameworks/native/data/etc/android.hardware.sensor.compass.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.compass.xml \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
     frameworks/native/data/etc/android.hardware.audio.output.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.output.xml \
@@ -87,8 +88,8 @@ PRODUCT_COPY_FILES += \
 
 # Audio configuration
 PRODUCT_COPY_FILES += \
-    device/samsung/goyawifi/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml \
-    device/samsung/goyawifi/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    device/samsung/lt02wifi/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml \
+    device/samsung/lt02wifi/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     frameworks/av/media/libeffects/data/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
     frameworks/av/services/audiopolicy/config/a2dp_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
@@ -98,10 +99,10 @@ PRODUCT_COPY_FILES += \
 
 # Media & CODA7542 VPU codecs configuration
 PRODUCT_COPY_FILES += \
-    device/samsung/goyawifi/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
-    device/samsung/goyawifi/configs/media/media_codecs_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
-    device/samsung/goyawifi/configs/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_V1_0.xml \
-    device/samsung/goyawifi/configs/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles.xml \
+    device/samsung/lt02wifi/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
+    device/samsung/lt02wifi/configs/media/media_codecs_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
+    device/samsung/lt02wifi/configs/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_V1_0.xml \
+    device/samsung/lt02wifi/configs/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_audio.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_telephony.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_telephony.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_video.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video.xml \
@@ -111,9 +112,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     external/wpa_supplicant_8/wpa_supplicant/wpa_supplicant_template.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
     external/wpa_supplicant_8/wpa_supplicant/wpa_supplicant_template.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant.conf \
-    device/samsung/goyawifi/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
-    device/samsung/goyawifi/configs/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf
+    device/samsung/lt02wifi/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
+    device/samsung/lt02wifi/configs/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf
 
 # Include firmware-only vendor tree & common Marvell PXA HALs
-$(call inherit-product, vendor/samsung/goyawifi/goyawifi-vendor.mk)
+$(call inherit-product, vendor/samsung/lt02wifi/lt02wifi-vendor.mk)
 $(call inherit-product-if-exists, hardware/marvell/pxa-common/pxa-common.mk)

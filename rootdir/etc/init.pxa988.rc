@@ -3,7 +3,7 @@
 # Common init script for Marvell PXA988 / PXA986 (Linux 4.19)
 
 import /init.pxa988.usb.rc
-import /init.goyawifi.rc
+import /init.lt02wifi.rc
 
 on early-init
     # Mount debugfs & initialize tracefs permissions early (before /system is mounted)
@@ -27,7 +27,7 @@ on fs
 
 on post-fs
     # Set real hardware serial number from EFS before USB ConfigFS initializes in on boot
-    exec - root system -- /vendor/bin/sh -c "read -r s < /efs/FactoryApp/serial_no 2>/dev/null; [ -n \"\$s\" ] || s=goyawifi01; setprop ro.serialno \"\$s\""
+    exec - root system -- /vendor/bin/sh -c "read -r s < /efs/FactoryApp/serial_no 2>/dev/null; [ -n \"\$s\" ] || s=lt02wifi01; setprop ro.serialno \"\$s\""
 
     # Allow hwcomposer (system:graphics) to open sw_sync
     chmod 0755 /sys/kernel/debug
@@ -45,8 +45,8 @@ on post-fs-data
     mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
     mkdir /data/vendor/bluetooth 0770 bluetooth bluetooth
 
-    # Load SD8777 Wi-Fi & BT modules with EFS MAC provisioning
-    start vendor.goyawifi-wifi-bt-setup
+    # Load SD8787 Wi-Fi & BT modules with EFS MAC provisioning
+    start vendor.lt02wifi-wifi-bt-setup
 
     setprop vold.post_fs_data_done 1
 
@@ -89,7 +89,7 @@ service charger /charger
     seclabel u:r:charger:s0
     stdio_to_kmsg
 
-service vendor.goyawifi-wifi-bt-setup /vendor/bin/init.goyawifi.wifi_bt.sh
+service vendor.lt02wifi-wifi-bt-setup /vendor/bin/init.lt02wifi.wifi_bt.sh
     class main
     user root
     group root wifi bluetooth
