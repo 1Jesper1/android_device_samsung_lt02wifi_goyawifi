@@ -154,7 +154,7 @@ PRODUCT_PACKAGES += \
     android.hardware.drm@1.4-service.clearkey
 
 # Android 13's Bluetooth app enables a profile only if its sysprop is set.
-# No A2DP/AVRCP/HFP: no Bluetooth audio HAL (see STATUS.md).
+# A2DP/AVRCP: see the Bluetooth audio block below. No HFP.
 PRODUCT_VENDOR_PROPERTIES += \
     bluetooth.profile.gatt.enabled=true \
     bluetooth.profile.hid.host.enabled=true \
@@ -169,3 +169,11 @@ PRODUCT_FULL_TREBLE_OVERRIDE := true
 
 # The ROM had no vndservicemanager: media.codec hung forever allocating encoder input surfaces
 PRODUCT_PACKAGES += vndservicemanager
+
+# Bluetooth music (A2DP): software encoding through the HIDL 2.1 Bluetooth
+# audio provider (loaded by the audio HAL service) and audio.bluetooth.default.
+PRODUCT_PACKAGES +=     android.hardware.bluetooth.audio@2.1-impl     audio.bluetooth.default
+
+PRODUCT_COPY_FILES +=     frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration.xml
+
+PRODUCT_VENDOR_PROPERTIES +=     bluetooth.profile.a2dp.source.enabled=true     bluetooth.profile.avrcp.target.enabled=true
