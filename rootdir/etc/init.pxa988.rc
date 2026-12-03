@@ -5,6 +5,10 @@
 import /init.pxa988.usb.rc
 import /init.lt02wifi.rc
 
+# Android 17 prng_seeder hangs without /dev/hw_random; this SoC has no hardware RNG driver.
+on early-init
+    symlink /dev/urandom /dev/hw_random
+
 on early-init
     # Mount debugfs & initialize tracefs permissions early (before /system is mounted)
     mount debugfs debugfs /sys/kernel/debug

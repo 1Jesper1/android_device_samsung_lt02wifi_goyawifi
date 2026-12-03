@@ -169,3 +169,15 @@ PRODUCT_PACKAGES += \
 # The build extracts the kernel's config with the prebuilt xz, which cannot read our ARM-BCJ xz zImage.
 # Skip the kernel-config part of the VINTF check (there is no FCM requirement file for 4.19 at level 7 here).
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
+# Android 17 ueventd only reads /system/etc/ueventd.rc and what it imports (/vendor/etc/ueventd.rc);
+# /ueventd.pxa988.rc in the root is no longer read, so install the device nodes' permissions there.
+PRODUCT_COPY_FILES += \
+    device/samsung/lt02wifi/rootdir/etc/ueventd.pxa988.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc
+
+# The HIDL HALs (audio, graphics, sensors, ...) need the service managers, which Android 17
+# no longer installs by default.
+PRODUCT_HIDL_ENABLED := true
+PRODUCT_PACKAGES += \
+    hwservicemanager \
+    vndservicemanager
