@@ -15,7 +15,7 @@
 #include <stddef.h>
 #include <string.h>
 
-#define BLOB "/system/lib/hw/gps.sirf.so"
+#define BLOB "/vendor/lib/hw/gps.sirf.so"
 #define SHIM "libshim_gps.so"
 
 /*

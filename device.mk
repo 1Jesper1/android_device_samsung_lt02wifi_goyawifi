@@ -181,3 +181,8 @@ PRODUCT_HIDL_ENABLED := true
 PRODUCT_PACKAGES += \
     hwservicemanager \
     vndservicemanager
+
+# libraries the stock GPS blobs load from the vendor namespace
+PRODUCT_PACKAGES += \
+    libhardware_legacy.vendor \
+    libstdc++.vendor
