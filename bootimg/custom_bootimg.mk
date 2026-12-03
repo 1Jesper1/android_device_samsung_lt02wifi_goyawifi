@@ -38,7 +38,9 @@ bootimage-nodeps: $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS)
 	$(call build-lt02wifi-bootimg,$(INSTALLED_KERNEL_TARGET),$(INSTALLED_RAMDISK_TARGET),$(INSTALLED_BOOTIMAGE_TARGET))
 	$(hide) $(call assert-max-image-size,$(INSTALLED_BOOTIMAGE_TARGET),$(BOARD_BOOTIMAGE_PARTITION_SIZE),raw)
 
-$(INSTALLED_RECOVERYIMAGE_TARGET): $(recovery_ramdisk) $(recovery_kernel) $(LT02_KERNEL_DTB) $(RECOVERYIMAGE_EXTRA_DEPS) $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS)
+LT02_TRIM_RAMDISK := device/samsung/lt02wifi/bootimg/lt02-trim-ramdisk.py
+$(INSTALLED_RECOVERYIMAGE_TARGET): $(recovery_ramdisk) $(LT02_TRIM_RAMDISK) $(recovery_kernel) $(LT02_KERNEL_DTB) $(RECOVERYIMAGE_EXTRA_DEPS) $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS)
 	@echo "----- Making recovery image ------"
-	$(call build-lt02wifi-bootimg,$(recovery_kernel),$(recovery_ramdisk),$@)
+	$(hide) python3 $(LT02_TRIM_RAMDISK) $(recovery_ramdisk) $@.ramdisk
+	$(call build-lt02wifi-bootimg,$(recovery_kernel),$@.ramdisk,$@)
 	$(hide) $(call assert-max-image-size,$@,$(BOARD_RECOVERYIMAGE_PARTITION_SIZE),raw)
