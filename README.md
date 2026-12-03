@@ -6,12 +6,25 @@
 | GPU | Vivante GC1000 (etnaviv + Mesa) |
 | RAM | 1 GiB LPDDR2 |
 | Storage | 8 GB eMMC, microSD |
-| Display | 7" 1024x600 BOE LVDS via Toshiba TC35876x DSI bridge |
+| Display | 7" 1024x600 BOE LVDS via QuickLogic VX5B3D DSI bridge |
 | Kernel | Linux 4.19 (device tree), `kernel/samsung/lt02wifi` |
-| Status | **Bring-up. Not booted on hardware yet.** See the port plan. |
+| Status | **Experimental.** Boots to the UI; see Status below. |
 
 Derived from the samsung-goya SM-T110 (goyawifi) tree, which shares the SoC and most of the
 userspace (`hardware/marvell/pxa-common`).
+
+## Status
+Works: display and GPU, touch, adb, f2fs /data, fuel gauge readings, suspend.
+Unreliable: Wi-Fi and Bluetooth fail on many boots (chip commands time out).
+Broken: audio, cameras, sensors, GPS, backlight control not re-verified.
+Workaround: the GPU MMU is flushed on every submit; MMU faults still occur at boot.
+
+**Warnings**
+- The kernel has no battery temperature charge cut-off. Do not charge unattended.
+- Never flash bootloader or PIT. Back up EFS, KERNEL and RECOVERY first.
+- Boot loop into recovery: S-Boot boots recovery while the u32 "valid_boot" at PARAM (p7) + 0x7F0010 is 0.
+  Back up p7, then set it to 1. Our recovery does not do this yet.
+- SELinux is permissive.
 
 ## Build
 ```
