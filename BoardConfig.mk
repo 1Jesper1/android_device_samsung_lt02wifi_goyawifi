@@ -44,6 +44,8 @@ TARGET_KERNEL_ADDITIONAL_FLAGS := CROSS_COMPILE=$(LT02_KERNEL_GCC) LLVM_IAS=0 LD
     OBJDUMP=$(LT02_KERNEL_GCC)objdump STRIP=$(LT02_KERNEL_GCC)strip
 # ro.product.first_api_level=28 (device.mk) duplicates the build default 10000; the later one wins at boot.
 BUILD_BROKEN_DUP_SYSPROP := true
+# vendor/lineage would otherwise append LD=ld.lld after the flags above.
+KERNEL_CC := CC="clang" LD=$(LT02_KERNEL_GCC)ld.bfd
 TARGET_KERNEL_DTB := pxa986-samsung-lt02wifi.dtb
 
 # Boot Image & Custom S-Boot FDT-Tail Packer
