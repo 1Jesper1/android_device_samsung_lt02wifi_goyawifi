@@ -6,12 +6,11 @@ on boot
     chmod 0660 /proc/driver/sirf
 
 # The KitKat SiRF blob needs SSL_ctrl and androidGetTid from libshim_gps.
-service vendor.gnss_service /vendor/bin/hw/android.hardware.gnss@1.0-service
+service vendor.gnss_service /vendor/bin/hw/android.hardware.gnss@1.0-service.lt02
     override
     interface android.hardware.gnss@1.0::IGnss default
     class hal
     user gps
     group system gps radio
     # Off until the setCallback hang in the service is fixed (see STATUS.md)
-    disabled
     setenv LD_PRELOAD /system/lib/libshim_gps.so

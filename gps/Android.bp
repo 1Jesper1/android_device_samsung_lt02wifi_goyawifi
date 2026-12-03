@@ -13,3 +13,17 @@ cc_library_shared {
     srcs: ["gps_shim.c"],
     cflags: ["-Wall", "-Werror"],
 }
+
+cc_binary {
+    name: "android.hardware.gnss@1.0-service.lt02",
+    relative_install_path: "hw",
+    vendor: true,
+    srcs: ["gnss_service.cpp"],
+    shared_libs: [
+        "android.hardware.gnss@1.0",
+        "libbinder",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+}
