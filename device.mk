@@ -30,6 +30,7 @@ endif
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.product.first_api_level=28 \
     ro.sf.lcd_density=160 \
+    ro.surface_flinger.primary_display_orientation=ORIENTATION_270 \
     ro.sf.hwrotation=270 \
     ro.minui.default_rotation=ROTATION_LEFT \
     ro.opengles.version=131072 \
