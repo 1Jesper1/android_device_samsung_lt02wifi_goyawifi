@@ -37,6 +37,42 @@ static int wrapper_init(GpsCallbacks *callbacks) {
     return real_init(&kitkat_callbacks);
 }
 
+/*
+ * The blob leaves entries of its AGPS RIL extension empty (or ends the
+ * structure early), and Android 9 calls them without checking: the service
+ * crashed in update_network_availability. Fill the gaps with no-ops.
+ */
+static const void *(*real_get_extension)(const char *);
+static AGpsRilInterface wrapped_ril;
+
+static void ril_init(AGpsRilCallbacks *c) { (void)c; }
+static void ril_ref_location(const AGpsRefLocation *l, size_t n) { (void)l; (void)n; }
+static void ril_set_id(AGpsSetIDType t, const char *id) { (void)t; (void)id; }
+static void ril_ni_message(uint8_t *m, size_t n) { (void)m; (void)n; }
+static void ril_network_state(int c, int t, int r, const char *e) {
+    (void)c; (void)t; (void)r; (void)e;
+}
+static void ril_network_availability(int a, const char *apn) { (void)a; (void)apn; }
+
+#define FILL(member, stub)                                        do {                                                              if (!wrapped_ril.member) {                                        ALOGI("agps_ril: no " #member ", using a stub");              wrapped_ril.member = stub;                                }                                                         } while (0)
+
+static const void *wrapper_get_extension(const char *name) {
+    const AGpsRilInterface *ril = real_get_extension(name);
+
+    if (!ril || strcmp(name, AGPS_RIL_INTERFACE)) return ril;
+    memset(&wrapped_ril, 0, sizeof(wrapped_ril));
+    memcpy(&wrapped_ril, ril,
+           ril->size < sizeof(wrapped_ril) ? ril->size : sizeof(wrapped_ril));
+    wrapped_ril.size = sizeof(wrapped_ril);
+    FILL(init, ril_init);
+    FILL(set_ref_location, ril_ref_location);
+    FILL(set_set_id, ril_set_id);
+    FILL(ni_message, ril_ni_message);
+    FILL(update_network_state, ril_network_state);
+    FILL(update_network_availability, ril_network_availability);
+    return &wrapped_ril;
+}
+
 static const GpsInterface *wrapper_get_interface(struct gps_device_t *device) {
     const GpsInterface *real = real_get_interface(device);
 
@@ -45,6 +81,8 @@ static const GpsInterface *wrapper_get_interface(struct gps_device_t *device) {
            real->size < sizeof(wrapped) ? real->size : sizeof(wrapped));
     real_init = real->init;
     wrapped.init = wrapper_init;
+    real_get_extension = real->get_extension;
+    if (real_get_extension) wrapped.get_extension = wrapper_get_extension;
     return &wrapped;
 }
 
