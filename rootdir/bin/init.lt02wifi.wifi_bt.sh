@@ -138,5 +138,6 @@ else
 fi
 
 # Load Bluetooth driver (shares combo firmware loaded by mwifiex_sdio)
-insmod /vendor/lib/modules/btmrvl.ko bdaddr="$BT_MAC"
+# Power save off: the SD8787 does not wake from it
+insmod /vendor/lib/modules/btmrvl.ko bdaddr="$BT_MAC" psmode=0
 insmod /vendor/lib/modules/btmrvl_sdio.ko
