@@ -30,6 +30,8 @@ TARGET_USES_64_BIT_BINDER := true
 TARGET_KERNEL_SOURCE := kernel/samsung/lt02wifi
 TARGET_KERNEL_CONFIG := lt02wifi_android_defconfig
 TARGET_KERNEL_ARCH := arm
+# A17 clang (r596125) builds a kernel that hangs 4.7 s into boot; keep the compiler 20.0 used.
+TARGET_KERNEL_CLANG_VERSION := r450784d
 BOARD_KERNEL_IMAGE_NAME := zImage
 # 20.0 builds the kernel with clang. Its default LLVM binutils (LLVM=1
 # LLVM_IAS=1, ld.lld) fail on this 4.19 ARM tree (clang's assembler rejects
