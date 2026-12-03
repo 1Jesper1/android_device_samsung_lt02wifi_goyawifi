@@ -88,6 +88,10 @@ SF_PRIMARY_DISPLAY_ORIENTATION := 270
 TARGET_USES_HWC2 := true
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 USE_OPENGL_RENDERER := true
+# A17 libui drops gralloc 2/3 when the device API level is >= 36 (flag
+# require_gralloc4_or_newer). Our only mapper is the legacy mapper@2.0/2.1
+# passthrough HAL (gralloc.pxa988), so keep the Gralloc2/3 fallback in libui.
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
 
 # Wi-Fi (Upstream mwifiex_sdio via cfg80211/nl80211)
 BOARD_WPA_SUPPLICANT_DRIVER := NL80211
