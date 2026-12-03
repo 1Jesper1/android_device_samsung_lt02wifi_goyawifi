@@ -97,7 +97,6 @@ PRODUCT_COPY_FILES += \
     device/samsung/lt02wifi/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml \
     device/samsung/lt02wifi/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     frameworks/av/media/libeffects/data/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
-    frameworks/av/services/audiopolicy/config/a2dp_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
@@ -125,9 +124,8 @@ PRODUCT_COPY_FILES += \
 $(call inherit-product, vendor/samsung/lt02wifi/lt02wifi-vendor.mk)
 $(call inherit-product-if-exists, hardware/marvell/pxa-common/pxa-common.mk)
 
-# Recovery init script (USB configfs/adb) must be in the recovery ramdisk root
-PRODUCT_COPY_FILES += \
-    device/samsung/lt02wifi/rootdir/etc/init.recovery.pxa988.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.pxa988.rc
+# Recovery init script (USB configfs/adb): installed into the recovery ramdisk
+# root by the init.recovery.pxa988.rc module (rootdir/Android.mk).
 
 # Recovery sets PARAM valid_boot so S-Boot can leave recovery again
 PRODUCT_COPY_FILES += \
