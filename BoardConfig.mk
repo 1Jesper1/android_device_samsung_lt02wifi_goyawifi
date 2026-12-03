@@ -43,6 +43,8 @@ TARGET_KERNEL_ADDITIONAL_FLAGS := CROSS_COMPILE=$(LT02_KERNEL_GCC) LLVM_IAS=0 LD
     AR=$(LT02_KERNEL_GCC)ar NM=$(LT02_KERNEL_GCC)nm OBJCOPY=$(LT02_KERNEL_GCC)objcopy \
     OBJDUMP=$(LT02_KERNEL_GCC)objdump STRIP=$(LT02_KERNEL_GCC)strip
 # ro.product.first_api_level=28 (device.mk) duplicates the build default 10000; the later one wins at boot.
+# The A17 prebuilt xz has no ARM BCJ filter, which the xz zImage needs (build host xz).
+TARGET_KERNEL_ADDITIONAL_FLAGS += LT02_XZ=/usr/bin/xz
 BUILD_BROKEN_DUP_SYSPROP := true
 # vendor/lineage would otherwise append LD=ld.lld after the flags above.
 KERNEL_CC := CC="clang" LD=$(LT02_KERNEL_GCC)ld.bfd
