@@ -122,9 +122,3 @@ $(call inherit-product-if-exists, hardware/marvell/pxa-common/pxa-common.mk)
 # Recovery init script (USB configfs/adb) must be in the recovery ramdisk root
 PRODUCT_COPY_FILES += \
     device/samsung/lt02wifi/rootdir/etc/init.recovery.pxa988.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.pxa988.rc
-
-# Local debugging only: pre-authorize this build host's adb key in recovery (file lives outside the tree)
-ifneq ($(wildcard /home/builder/lt02-diag-adb_keys),)
-PRODUCT_COPY_FILES += \
-    /home/builder/lt02-diag-adb_keys:$(TARGET_COPY_OUT_RECOVERY)/root/adb_keys
-endif
