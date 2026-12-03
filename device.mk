@@ -135,7 +135,7 @@ PRODUCT_PACKAGES += \
     gps.pxa988 \
     libshim_gps \
     android.hardware.gnss@1.0-impl \
-    android.hardware.gnss@1.0-service
+    android.hardware.gnss@1.0-service.lt02
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/gps/lt02-gps.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/lt02-gps.rc \
