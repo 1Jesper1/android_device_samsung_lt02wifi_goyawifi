@@ -38,9 +38,10 @@ on boot
     setprop sys.usb.controller ci_hdrc.0
     setprop sys.usb.configfs 1
 
+# Force ADB on at boot only on bring-up builds (unauthenticated ADB).
 # persist.sys.usb.config=adb comes from build.prop; setting it here rewrote
 # /data/property on every boot (1.17 s on the boot path).
-on boot && property:ro.debuggable=1
+on boot && property:ro.debuggable=1 && property:ro.adb.secure=0
     setprop sys.usb.config adb
 
 on property:sys.usb.config=none && property:sys.usb.configfs=1
