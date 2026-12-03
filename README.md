@@ -14,10 +14,10 @@ Derived from the samsung-goya SM-T110 (goyawifi) tree, which shares the SoC and 
 userspace (`hardware/marvell/pxa-common`).
 
 ## Status
-Works: display and GPU, touch, adb, f2fs /data, fuel gauge readings, suspend.
-Unreliable: Wi-Fi and Bluetooth fail on many boots (chip commands time out).
-Broken: audio, cameras, sensors, GPS, backlight control not re-verified.
-Workaround: the GPU MMU is flushed on every submit; MMU faults still occur at boot.
+Works: display and GPU (MMUv2 fix in the kernel), Wi-Fi, Bluetooth on (pairing untested), touch,
+Power/Home/Back keys, adb, f2fs /data, fuel gauge readings, suspend. Checked on a few boots only.
+Broken or missing: audio, cameras, sensors, GPS.
+Not verified: backlight control, video codec, CPU at 1.2 GHz.
 
 **Warnings**
 - The kernel has no battery temperature charge cut-off. Do not charge unattended.
@@ -29,7 +29,7 @@ Workaround: the GPU MMU is flushed on every submit; MMU faults still occur at bo
 ## Build
 ```
 repo init -u https://github.com/LineageOS/android.git -b lineage-16.0
-# local manifest: hardware/marvell/pxa-common from samsung-goya (see lineage.dependencies)
+# local manifest: kernel, device, and the patched pxa-common and system/bt (branch lt02wifi)
 repo sync
 . build/envsetup.sh
 breakfast lt02wifi
