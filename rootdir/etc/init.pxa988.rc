@@ -26,9 +26,6 @@ on fs
     write /proc/sys/vm/page-cluster 0
 
 on post-fs
-    # Set real hardware serial number from EFS before USB ConfigFS initializes in on boot
-    exec - root system -- /vendor/bin/sh -c "read -r s < /efs/FactoryApp/serial_no 2>/dev/null; [ -n \"\$s\" ] || s=lt02wifi01; setprop ro.serialno \"\$s\""
-
     # Allow hwcomposer (system:graphics) to open sw_sync
     chmod 0755 /sys/kernel/debug
     chmod 0755 /sys/kernel/debug/sync
