@@ -19,7 +19,7 @@
 # Coming from 16.0, /data must be formatted.
 
 #<src>                         <mnt_point>  <type>  <mnt_flags and options>                                  <fs_mgr_flags>
-/dev/block/by-name/SYSTEM      /system      ext4    ro,barrier=1                                             wait,first_stage_mount
+/dev/block/by-name/SYSTEM      /system      erofs   ro                                             wait,first_stage_mount
 /dev/block/by-name/CACHE       /cache       ext4    noatime,nosuid,nodev,barrier=1,data=ordered              wait,check,formattable
 /dev/block/by-name/USER        /data        f2fs    noatime,nosuid,nodev,discard,inline_xattr,inline_data,reserve_root=32768,resgid=1065  wait,check,formattable
 /dev/block/by-name/EFS         /mnt/vendor/efs ext4 ro,nosuid,nodev,noload,barrier=1                         wait,nofail

@@ -105,9 +105,12 @@ DEVICE_MANIFEST_FILE := device/samsung/lt02wifi/manifest.xml
 WITH_DEXPREOPT := true
 WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := false
 WITH_DEXPREOPT_DEBUG_INFO := false
-# read-only /system: no journal, no reserved blocks (A17 is tight in the 1438 MB partition)
-BOARD_SYSTEMIMAGE_JOURNAL_SIZE := 0
-BOARD_SYSTEMIMAGE_EXTFS_RSV_PCT := 0
+# A17 does not fit the 1438 MB SYSTEM partition as ext4: compressed EROFS.
+# The 4.19 kernel has the old staging EROFS driver, so use the legacy on-disk format.
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_EROFS_COMPRESSOR := lz4hc,9
+BOARD_EROFS_USE_LEGACY_COMPRESSION := true
+BOARD_EROFS_COMPRESS_HINTS := device/samsung/lt02wifi/erofs_compress_hints.txt
 
 # Charger (LPM off-mode charging) & Recovery UI pixel format
 BOARD_CHARGER_ENABLE_SUSPEND := true
