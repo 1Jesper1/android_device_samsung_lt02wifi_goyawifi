@@ -13,4 +13,4 @@ service vendor.gnss_service /vendor/bin/hw/android.hardware.gnss@1.0-service.lt0
     user gps
     group system gps radio
     # Off until the setCallback hang in the service is fixed (see STATUS.md)
-    setenv LD_PRELOAD /system/lib/libshim_gps.so
+    setenv LD_PRELOAD /vendor/lib/libshim_gps.so

@@ -1,6 +1,7 @@
 // GPS: wrapper and shim for Samsung's SiRF HAL (blob not in this tree).
 cc_library_shared {
     name: "gps.pxa988",
+    vendor: true,
     relative_install_path: "hw",
     srcs: ["gps_wrapper.c"],
     header_libs: ["libhardware_headers"],
@@ -10,6 +11,7 @@ cc_library_shared {
 
 cc_library_shared {
     name: "libshim_gps",
+    vendor: true,
     srcs: ["gps_shim.c"],
     cflags: ["-Wall", "-Werror"],
 }
