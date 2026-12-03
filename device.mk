@@ -152,3 +152,14 @@ PRODUCT_ENFORCE_VINTF_MANIFEST_OVERRIDE := true
 # FCM 3 requires a DRM HAL (checked once the VINTF manifest is enforced): software ClearKey
 PRODUCT_PACKAGES += \
     android.hardware.drm@1.4-service.clearkey
+
+# Android 13's Bluetooth app enables a profile only if its sysprop is set.
+# No A2DP/AVRCP/HFP: no Bluetooth audio HAL (see STATUS.md).
+PRODUCT_VENDOR_PROPERTIES += \
+    bluetooth.profile.gatt.enabled=true \
+    bluetooth.profile.hid.host.enabled=true \
+    bluetooth.profile.hid.device.enabled=true \
+    bluetooth.profile.opp.enabled=true \
+    bluetooth.profile.pan.panu.enabled=true \
+    bluetooth.profile.pan.nap.enabled=true \
+    bluetooth.profile.bas.client.enabled=true
