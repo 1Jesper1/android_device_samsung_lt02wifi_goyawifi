@@ -42,6 +42,8 @@ LT02_KERNEL_GCC := $(abspath prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4
 TARGET_KERNEL_ADDITIONAL_FLAGS := CROSS_COMPILE=$(LT02_KERNEL_GCC) LLVM_IAS=0 LD=$(LT02_KERNEL_GCC)ld.bfd \
     AR=$(LT02_KERNEL_GCC)ar NM=$(LT02_KERNEL_GCC)nm OBJCOPY=$(LT02_KERNEL_GCC)objcopy \
     OBJDUMP=$(LT02_KERNEL_GCC)objdump STRIP=$(LT02_KERNEL_GCC)strip
+# A17 clang emits DWARF 5, which the GNU assembler 2.27 rejects (opt-arm.o: "file number 1 already allocated").
+TARGET_KERNEL_ADDITIONAL_FLAGS += KCFLAGS=-gdwarf-4
 # ro.product.first_api_level=28 (device.mk) duplicates the build default 10000; the later one wins at boot.
 BUILD_BROKEN_DUP_SYSPROP := true
 # vendor/lineage would otherwise append LD=ld.lld after the flags above.
