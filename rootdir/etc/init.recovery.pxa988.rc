@@ -17,14 +17,3 @@ on property:sys.usb.config=none && property:sys.usb.configfs=1
     rm /config/usb_gadget/g1/configs/b.1/f1
     setprop sys.usb.ffs.ready 0
     setprop sys.usb.state ${sys.usb.config}
-
-# DIAG ONLY: dump kernel log to SD card (mmcblk1p1) and /cache; no adb from this recovery yet
-service diagdmesg /sbin/sh -c "for t in 1 2 3 4; do sleep 20; mkdir -p /tmp/sd /cache; mount -t vfat /dev/block/mmcblk1p1 /tmp/sd || mount -t vfat /dev/block/mmcblk1 /tmp/sd; dmesg > /tmp/sd/dmesg-diag.txt; getprop > /tmp/sd/props-diag.txt; ls /sys/class/udc /config/usb_gadget/g1 >> /tmp/sd/props-diag.txt 2>&1; cat /config/usb_gadget/g1/UDC >> /tmp/sd/props-diag.txt 2>&1; sync; mount -t ext4 /dev/block/mmcblk0p15 /cache; dmesg > /cache/dmesg-diag.txt; sync; done"
-    user root
-    group root
-    disabled
-    oneshot
-    seclabel u:r:recovery:s0
-
-on boot
-    start diagdmesg
