@@ -166,3 +166,6 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 # Full Treble (ro.treble.enabled=true)
 PRODUCT_FULL_TREBLE_OVERRIDE := true
+
+# The ROM had no vndservicemanager: media.codec hung forever allocating encoder input surfaces
+PRODUCT_PACKAGES += vndservicemanager
