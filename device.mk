@@ -22,6 +22,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.sf.hwrotation=270 \
     ro.minui.default_rotation=ROTATION_LEFT \
     hal.camera.0=0,90 \
+    hal.camera.1=1,270 \
     ro.opengles.version=131072 \
     hwc.drm.device=/dev/dri/card1 \
     persist.sys.usb.config=adb \
@@ -126,3 +127,14 @@ PRODUCT_COPY_FILES += \
 # Recovery sets PARAM valid_boot so S-Boot can leave recovery again
 PRODUCT_COPY_FILES += \
     device/samsung/lt02wifi/rootdir/etc/lt02-validboot.sh:$(TARGET_COPY_OUT_RECOVERY)/root/sbin/lt02-validboot.sh
+
+# GPS (SiRF GSD5t): Samsung's HAL from stock firmware behind our wrapper
+PRODUCT_PACKAGES += \
+    gps.pxa988 \
+    libshim_gps \
+    android.hardware.gnss@1.0-impl \
+    android.hardware.gnss@1.0-service
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/gps/lt02-gps.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/lt02-gps.rc \
+    frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml
