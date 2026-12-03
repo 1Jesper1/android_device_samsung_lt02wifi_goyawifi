@@ -42,19 +42,17 @@ $(call inherit-product, device/samsung/lt02wifi/lowram.mk)
 
 # Health HAL & Off-mode charger (standard 4.19 power_supply; TODO(lt02): SMB358 charger + STC3115 gauge drivers)
 PRODUCT_PACKAGES += \
-    android.hardware.health@2.0-impl \
-    android.hardware.health@2.0-service \
+    android.hardware.health-service.example \
     charger_res_images
 
 # ConfigStore & Gatekeeper/Keymaster (software fallback for Non-Treble)
 PRODUCT_PACKAGES += \
-    android.hardware.configstore@1.1-service \
     android.hardware.gatekeeper@1.0-service.software \
     android.hardware.security.keymint-service
 
 # USB ConfigFS
 PRODUCT_PACKAGES += \
-    android.hardware.usb@1.0-service.basic
+    android.hardware.usb-service.example
 
 # Camera app
 PRODUCT_PACKAGES += \
@@ -151,7 +149,7 @@ PRODUCT_ENFORCE_VINTF_MANIFEST_OVERRIDE := true
 
 # FCM 3 requires a DRM HAL (checked once the VINTF manifest is enforced): software ClearKey
 PRODUCT_PACKAGES += \
-    android.hardware.drm@1.4-service.clearkey
+    aidl_clearkey_service_defaults-use-shared-deps
 
 # Android 13's Bluetooth app enables a profile only if its sysprop is set.
 # No A2DP/AVRCP/HFP: no Bluetooth audio HAL (see STATUS.md).
