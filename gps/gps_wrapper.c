@@ -29,12 +29,75 @@ static int (*real_init)(GpsCallbacks *);
 static GpsInterface wrapped;
 static GpsCallbacks kitkat_callbacks;
 
+/*
+ * The blob segfaults (CsrSchedMessagePut) if AGPS set_server arrives before
+ * both the GPS and the AGPS interface are initialised, which Android 17 does.
+ * Keep the latest server per type and pass it on once both are up.
+ */
+#define AGPS_TYPES 8
+static const void *(*real_get_extension)(const char *);
+static const AGpsInterface *real_agps;
+static AGpsInterface wrapped_agps;
+static int gps_ready, agps_ready;
+static struct { int set, port; char host[256]; } server[AGPS_TYPES];
+
+static void flush_servers(void) {
+    int type;
+
+    if (!gps_ready || !agps_ready) return;
+    for (type = 0; type < AGPS_TYPES; type++) {
+        if (!server[type].set) continue;
+        server[type].set = 0;
+        real_agps->set_server(type, server[type].host, server[type].port);
+    }
+}
+
+static int wrapper_set_server(AGpsType type, const char *host, int port) {
+    if (gps_ready && agps_ready) return real_agps->set_server(type, host, port);
+    if (type >= AGPS_TYPES || !host) return -1;
+    strlcpy(server[type].host, host, sizeof(server[type].host));
+    server[type].port = port;
+    server[type].set = 1;
+    return 0;
+}
+
+static void wrapper_agps_init(AGpsCallbacks *callbacks) {
+    real_agps->init(callbacks);
+    agps_ready = 1;
+    flush_servers();
+}
+
+static const void *wrapper_get_extension(const char *name) {
+    const void *ext = real_get_extension(name);
+
+    if (!ext || strcmp(name, AGPS_INTERFACE)) return ext;
+    real_agps = ext;
+    memcpy(&wrapped_agps, ext,
+           real_agps->size < sizeof(wrapped_agps) ? real_agps->size : sizeof(wrapped_agps));
+    wrapped_agps.init = wrapper_agps_init;
+    wrapped_agps.set_server = wrapper_set_server;
+    return &wrapped_agps;
+}
+
+static void (*real_cleanup)(void);
+
+static void wrapper_cleanup(void) {
+    gps_ready = agps_ready = 0;
+    real_cleanup();
+}
+
 static int wrapper_init(GpsCallbacks *callbacks) {
     size_t size = offsetof(GpsCallbacks, set_system_info_cb);
 
     memcpy(&kitkat_callbacks, callbacks, size);
     kitkat_callbacks.size = size;
-    return real_init(&kitkat_callbacks);
+    int rc = real_init(&kitkat_callbacks);
+
+    if (rc == 0) {
+        gps_ready = 1;
+        flush_servers();
+    }
+    return rc;
 }
 
 static const GpsInterface *wrapper_get_interface(struct gps_device_t *device) {
@@ -45,6 +108,10 @@ static const GpsInterface *wrapper_get_interface(struct gps_device_t *device) {
            real->size < sizeof(wrapped) ? real->size : sizeof(wrapped));
     real_init = real->init;
     wrapped.init = wrapper_init;
+    real_get_extension = real->get_extension;
+    wrapped.get_extension = wrapper_get_extension;
+    real_cleanup = real->cleanup;
+    wrapped.cleanup = wrapper_cleanup;
     return &wrapped;
 }
 
