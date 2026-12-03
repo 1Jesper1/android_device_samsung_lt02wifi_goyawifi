@@ -146,3 +146,6 @@ BOARD_RAMDISK_USE_XZ := true
 BOARD_ROOT_EXTRA_SYMLINKS := /mnt/vendor/efs:/efs
 # Android 17 aconfigd needs /metadata; there is no such partition (tmpfs, init.pxa988.rc)
 BOARD_ROOT_EXTRA_FOLDERS += metadata
+
+# Backlight node is vx5b3d-backlight: not in the light HAL name list, so let it scan
+$(call soong_config_set_bool,lineagelight,scan_for_backlight_devices,true)
