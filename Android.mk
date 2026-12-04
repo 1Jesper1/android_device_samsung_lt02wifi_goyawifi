@@ -20,4 +20,11 @@ LOCAL_MODULE := lt02wifi_no_telephony
 LOCAL_MODULE_TAGS := optional
 LOCAL_OVERRIDES_PACKAGES := TeleService WAPPushManager
 include $(BUILD_PHONY_PACKAGE)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := lt02wifi_no_se
+LOCAL_MODULE_TAGS := optional
+include $(BUILD_PHONY_PACKAGE)
+# LOCAL_OVERRIDES_PACKAGES has no effect on phony packages here: set it directly
+PACKAGES.lt02wifi_no_se.OVERRIDES := SecureElement
 endif

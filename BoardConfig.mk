@@ -59,7 +59,7 @@ BOARD_RAMDISK_OFFSET := 0x01000000
 BOARD_SECOND_OFFSET := 0x00f00000
 BOARD_TAGS_OFFSET := 0x00000100
 BOARD_KERNEL_PAGESIZE := 2048
-BOARD_KERNEL_CMDLINE := console=ttyS0,115200n8 earlyprintk quiet loglevel=0 vt.global_cursor_default=0 fbcon=map:1 panic=5 printk.devkmsg=on firmware_class.path=/vendor/firmware androidboot.hardware=pxa988 androidboot.boot_devices=soc/d4200000.axi/d4281000.sdh
+BOARD_KERNEL_CMDLINE := quiet loglevel=0 vt.global_cursor_default=0 fbcon=map:1 panic=5 printk.devkmsg=on firmware_class.path=/vendor/firmware androidboot.hardware=pxa988 androidboot.boot_devices=soc/d4200000.axi/d4281000.sdh
 ifeq ($(LT02_BRINGUP),true)
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 endif

@@ -6,6 +6,10 @@
 # for it and ART rejects every preopted odex ("Read barrier state mismatch").
 PRODUCT_ENABLE_UFFD_GC := false
 
+# Power hints (touch and launch boost)
+PRODUCT_COPY_FILES += \
+    device/samsung/lt02wifi/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
+
 # Screen & Density
 PRODUCT_AAPT_CONFIG := normal large xlarge mdpi hdpi
 PRODUCT_AAPT_PREF_CONFIG := mdpi

@@ -103,3 +103,11 @@ service vendor.lt02wifi-wifi-bt-setup /vendor/bin/init.lt02wifi.wifi_bt.sh
     group root wifi bluetooth
     oneshot
     disabled
+
+# After ActivityManager has applied its own extra_free_kbytes
+on property:sys.boot_completed=1
+    # keep a larger reserve: zram allocations failed under load (reboot with YouTube)
+    write /proc/sys/vm/min_free_kbytes 12288
+    write /proc/sys/vm/watermark_scale_factor 100
+    # libperfmgr waits for this before it applies hints
+    setprop vendor.powerhal.init 1
