@@ -14,7 +14,7 @@
     <Decoders>
         <!-- Chips&Media CODA7542 Hardware Video Decoders (/dev/video2 coda-decoder) -->
         <MediaCodec name="OMX.marvell.video.decoder.avc" type="video/avc">
-            <Limit name="size" min="176x144" max="864x480" /><!-- lt02: 1920x1088 once the CODA work buffer fix is verified -->
+            <Limit name="size" min="176x144" max="1280x720" /><!-- lt02: 1920x1088 after a 1080p test with the CODA work buffer fix -->
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />
             <Limit name="blocks-per-second" min="1" max="244800" />
@@ -24,7 +24,7 @@
         </MediaCodec>
 
         <MediaCodec name="OMX.marvell.video.decoder.mpeg4" type="video/mp4v-es">
-            <Limit name="size" min="176x144" max="864x480" /><!-- lt02: 1920x1088 once the CODA work buffer fix is verified -->
+            <Limit name="size" min="176x144" max="1280x720" /><!-- lt02: 1920x1088 after a 1080p test with the CODA work buffer fix -->
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />
             <Limit name="blocks-per-second" min="1" max="244800" />
@@ -34,7 +34,7 @@
         </MediaCodec>
 
         <MediaCodec name="OMX.marvell.video.decoder.mpeg2" type="video/mpeg2">
-            <Limit name="size" min="176x144" max="864x480" /><!-- lt02: 1920x1088 once the CODA work buffer fix is verified -->
+            <Limit name="size" min="176x144" max="1280x720" /><!-- lt02: 1920x1088 after a 1080p test with the CODA work buffer fix -->
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />
             <Limit name="blocks-per-second" min="1" max="244800" />
