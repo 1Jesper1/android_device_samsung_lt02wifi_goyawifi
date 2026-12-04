@@ -2,6 +2,11 @@
 #
 # LineageOS 20.0 product definition for Samsung Galaxy Tab 3 7.0 Wi-Fi (SM-T210 / lt02wifi)
 
+# Kernel 4.19 cannot run the userfaultfd GC. Without this the build compiles apps
+# for it and ART rejects every preopted odex ("Read barrier state mismatch").
+# Must be set in this file: from device.mk it loses to default_art_config.mk.
+PRODUCT_ENABLE_UFFD_GC := false
+
 # No equalizer app (RAM)
 TARGET_EXCLUDES_AUDIOFX := true
 

@@ -2,10 +2,6 @@
 #
 # Device configuration for Samsung Galaxy Tab 3 7.0 Wi-Fi (SM-T210 / lt02wifi)
 
-# Kernel 4.19 cannot run the userfaultfd GC. Without this the build compiles apps
-# for it and ART rejects every preopted odex ("Read barrier state mismatch").
-PRODUCT_ENABLE_UFFD_GC := false
-
 # Power hints (touch and launch boost)
 PRODUCT_COPY_FILES += \
     device/samsung/lt02wifi/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
