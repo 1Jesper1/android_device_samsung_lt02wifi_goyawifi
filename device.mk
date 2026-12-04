@@ -2,6 +2,10 @@
 #
 # Device configuration for Samsung Galaxy Tab 3 7.0 Wi-Fi (SM-T210 / lt02wifi)
 
+# Kernel 4.19 cannot run the userfaultfd GC. Without this the build compiles apps
+# for it and ART rejects every preopted odex ("Read barrier state mismatch").
+PRODUCT_ENABLE_UFFD_GC := false
+
 # Screen & Density
 PRODUCT_AAPT_CONFIG := normal large xlarge mdpi hdpi
 PRODUCT_AAPT_PREF_CONFIG := mdpi
