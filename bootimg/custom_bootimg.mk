@@ -17,7 +17,7 @@ define build-lt02wifi-bootimg
 		--kernel $(1) \
 		--dtb $(LT02_KERNEL_DTB) \
 		--ramdisk $(2) \
-		--cmdline "$(INTERNAL_KERNEL_CMDLINE)" \
+		--cmdline "$(INTERNAL_KERNEL_CMDLINE)$(4)" \
 		--base $(BOARD_KERNEL_BASE) \
 		--kernel_offset $(BOARD_KERNEL_OFFSET) \
 		--ramdisk_offset $(BOARD_RAMDISK_OFFSET) \
@@ -38,11 +38,16 @@ bootimage-nodeps: $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS)
 	$(call build-lt02wifi-bootimg,$(INSTALLED_KERNEL_TARGET),$(INSTALLED_RAMDISK_TARGET),$(INSTALLED_BOOTIMAGE_TARGET))
 	$(hide) $(call assert-max-image-size,$(INSTALLED_BOOTIMAGE_TARGET),$(BOARD_BOOTIMAGE_PARTITION_SIZE),raw)
 
+# Recovery only starts USB/ADB on a debuggable build or an unlocked bootloader. LineageOS
+# userdebug is not debuggable and S-Boot reports no state: say "unlocked" in the recovery.
+# ADB still needs an authorised key until "Enable ADB" is tapped.
+LT02_RECOVERY_CMDLINE := androidboot.verifiedbootstate=orange
+
 LT02_TRIM_RAMDISK := device/samsung/lt02wifi/bootimg/lt02-trim-ramdisk.py
 $(INSTALLED_RECOVERYIMAGE_TARGET): $(recovery_ramdisk) $(LT02_TRIM_RAMDISK) $(recovery_kernel) $(LT02_KERNEL_DTB) $(RECOVERYIMAGE_EXTRA_DEPS) $(LT02_MKBOOTIMG) $(LT02_FDT_TOOLS)
 	@echo "----- Making recovery image ------"
 	$(hide) python3 $(LT02_TRIM_RAMDISK) $(recovery_ramdisk) $@.ramdisk
-	$(call build-lt02wifi-bootimg,$(recovery_kernel),$@.ramdisk,$@)
+	$(call build-lt02wifi-bootimg,$(recovery_kernel),$@.ramdisk,$@, $(LT02_RECOVERY_CMDLINE))
 	$(hide) $(call assert-max-image-size,$@,$(BOARD_RECOVERYIMAGE_PARTITION_SIZE),raw)
 
 # The kernel rule (re)installs the modules into vendor/lib/modules without declaring them: pack
