@@ -192,3 +192,9 @@ PRODUCT_PACKAGES += \
 # libraries the stock GPS blobs load from the vendor namespace
 PRODUCT_PACKAGES += \
     libhardware_legacy.vendor
+
+# libperfmgr (power HAL) needs these two namespaces exported: without them its libraries are
+# built but not installed, and system_server hangs at boot waiting for IPower
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/google/interfaces \
+    hardware/google/pixel/power-libperfmgr
