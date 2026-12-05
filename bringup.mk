@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Bring-up switch for Samsung Galaxy Tab 3 7.0 Wi-Fi (SM-T210 / lt02wifi)
+# Bring-up switch for Samsung Galaxy Tab 3 Lite 7.0 (SM-T110 / goyawifi)
 #
 # Included by both BoardConfig.mk (kernel command line) and device.mk
 # (properties), because product makefiles are evaluated before BoardConfig.mk.

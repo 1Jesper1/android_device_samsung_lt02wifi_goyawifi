@@ -1,20 +1,16 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Device configuration for Samsung Galaxy Tab 3 7.0 Wi-Fi (SM-T210 / lt02wifi)
-
-# Kernel 4.19 cannot run the userfaultfd GC. Without this the build compiles apps
-# for it and ART rejects every preopted odex ("Read barrier state mismatch").
-PRODUCT_ENABLE_UFFD_GC := false
+# Device configuration for Samsung Galaxy Tab 3 Lite 7.0 (SM-T110 / goyawifi)
 
 # Power hints (touch and launch boost)
 PRODUCT_COPY_FILES += \
-    device/samsung/lt02wifi/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
+    device/samsung/goyawifi/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
 # Screen & Density
 PRODUCT_AAPT_CONFIG := normal large xlarge mdpi hdpi
 PRODUCT_AAPT_PREF_CONFIG := mdpi
 # PRODUCT_ (not DEVICE_) so that these win over the vendor/lineage tablet overlays
-PRODUCT_PACKAGE_OVERLAYS += device/samsung/lt02wifi/overlay
+PRODUCT_PACKAGE_OVERLAYS += device/samsung/goyawifi/overlay
 
 # Wi-Fi only tablet (no RIL / telephony)
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -22,7 +18,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.carrier=unknown
 
 # Bring-up switch (LT02_BRINGUP), shared with BoardConfig.mk
-include device/samsung/lt02wifi/bringup.mk
+include device/samsung/goyawifi/bringup.mk
 
 # Bring-up only: unauthenticated ADB, enabled on USB by default. Otherwise the
 # LineageOS build type decides ro.adb.secure, and the build system already
@@ -48,7 +44,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.config.zram=true
 
 # Low-RAM, ART/dexopt, LMKD, and Dalvik heap optimizations (~962 MiB usable RAM + 96 MiB CMA)
-$(call inherit-product, device/samsung/lt02wifi/lowram.mk)
+$(call inherit-product, device/samsung/goyawifi/lowram.mk)
 
 # Health HAL & Off-mode charger (standard 4.19 power_supply; TODO(lt02): SMB358 charger + STC3115 gauge drivers)
 PRODUCT_PACKAGES += \
@@ -72,17 +68,17 @@ PRODUCT_PACKAGES += \
     fstab.pxa988 \
     init.pxa988.rc \
     init.pxa988.usb.rc \
-    init.lt02wifi.rc \
+    init.goyawifi.rc \
     init.recovery.pxa988.rc \
     ueventd.pxa988.rc \
-    init.lt02wifi.wifi_bt.sh
+    init.goyawifi.wifi_bt.sh
 
 # Input keylayouts & touchscreen IDC
 PRODUCT_COPY_FILES += \
-    device/samsung/lt02wifi/configs/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl \
-    device/samsung/lt02wifi/configs/keylayout/88pm80x_on.kl:system/usr/keylayout/88pm80x_on.kl \
-    device/samsung/lt02wifi/configs/keylayout/Zinitix_Capacitive_TouchScreen.kl:system/usr/keylayout/Zinitix_Capacitive_TouchScreen.kl \
-    device/samsung/lt02wifi/configs/idc/Zinitix_Capacitive_TouchScreen.idc:system/usr/idc/Zinitix_Capacitive_TouchScreen.idc
+    device/samsung/goyawifi/configs/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl \
+    device/samsung/goyawifi/configs/keylayout/88pm80x_on.kl:system/usr/keylayout/88pm80x_on.kl \
+    device/samsung/goyawifi/configs/keylayout/Zinitix_Capacitive_TouchScreen.kl:system/usr/keylayout/Zinitix_Capacitive_TouchScreen.kl \
+    device/samsung/goyawifi/configs/idc/Zinitix_Capacitive_TouchScreen.idc:system/usr/idc/Zinitix_Capacitive_TouchScreen.idc
 
 # Hardware feature permissions
 PRODUCT_COPY_FILES += \
@@ -93,7 +89,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
-    frameworks/native/data/etc/android.hardware.sensor.compass.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.compass.xml \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
     frameworks/native/data/etc/android.hardware.audio.output.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.output.xml \
@@ -101,20 +96,27 @@ PRODUCT_COPY_FILES += \
 
 # Audio configuration
 PRODUCT_COPY_FILES += \
-    device/samsung/lt02wifi/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml \
-    device/samsung/lt02wifi/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    device/samsung/goyawifi/configs/audio/mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mixer_paths.xml \
+    device/samsung/goyawifi/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     frameworks/av/media/libeffects/data/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml
 
+# OMX service: CODA VPU codecs; without it MediaCodecList blocks forever (no shared storage, ANRs)
+PRODUCT_PACKAGES += \
+    android.hardware.media.omx@1.0-service \
+    tinycap \
+    tinymix \
+    tinyplay
+
 # Media & CODA7542 VPU codecs configuration
 PRODUCT_COPY_FILES += \
-    device/samsung/lt02wifi/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
-    device/samsung/lt02wifi/configs/media/media_codecs_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
-    device/samsung/lt02wifi/configs/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_V1_0.xml \
-    device/samsung/lt02wifi/configs/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles.xml \
+    device/samsung/goyawifi/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
+    device/samsung/goyawifi/configs/media/media_codecs_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
+    device/samsung/goyawifi/configs/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_V1_0.xml \
+    device/samsung/goyawifi/configs/media/media_profiles_V1_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_audio.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_telephony.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_telephony.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_video.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video.xml \
@@ -124,35 +126,19 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     external/wpa_supplicant_8/wpa_supplicant/wpa_supplicant_template.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
     external/wpa_supplicant_8/wpa_supplicant/wpa_supplicant_template.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant.conf \
-    device/samsung/lt02wifi/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
-    device/samsung/lt02wifi/configs/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf
+    device/samsung/goyawifi/configs/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
+    device/samsung/goyawifi/configs/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf
 
 # Include firmware-only vendor tree & common Marvell PXA HALs
-$(call inherit-product, vendor/samsung/lt02wifi/lt02wifi-vendor.mk)
+$(call inherit-product, vendor/samsung/goyawifi/goyawifi-vendor.mk)
 $(call inherit-product-if-exists, hardware/marvell/pxa-common/pxa-common.mk)
 
 # Recovery init script (USB configfs/adb): installed into the recovery ramdisk
 # root by the init.recovery.pxa988.rc module (rootdir/Android.mk).
 
-# Recovery sets PARAM valid_boot so S-Boot can leave recovery again
-PRODUCT_COPY_FILES += \
-    device/samsung/lt02wifi/rootdir/etc/lt02-validboot.sh:$(TARGET_COPY_OUT_RECOVERY)/root/sbin/lt02-validboot.sh
-
-# GPS (SiRF GSD5t): Samsung's HAL from stock firmware behind our wrapper
-PRODUCT_PACKAGES += \
-    gps.pxa988 \
-    libshim_gps \
-    android.hardware.media.omx@1.0-service \
-    android.hardware.gnss@1.0-impl \
-    android.hardware.gnss@1.0-service.lt02
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/gps/lt02-gps.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/lt02-gps.rc \
-    frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml
-
 # Android 13: first-stage init mounts /system from the fstab in the ramdisk
 PRODUCT_COPY_FILES += \
-    device/samsung/lt02wifi/rootdir/etc/fstab.pxa988:$(TARGET_COPY_OUT_RAMDISK)/fstab.pxa988
+    device/samsung/goyawifi/rootdir/etc/fstab.pxa988:$(TARGET_COPY_OUT_RAMDISK)/fstab.pxa988
 
 # Enforce the VINTF manifest: without it every getService() of an undeclared HIDL version waits ~1 s
 # ("Potential race detected"); the Bluetooth stack asks for IBluetoothHci 1.1 first and aborts after 500 ms.
@@ -184,7 +170,7 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 # Android 17 ueventd only reads /system/etc/ueventd.rc and what it imports (/vendor/etc/ueventd.rc);
 # /ueventd.pxa988.rc in the root is no longer read, so install the device nodes' permissions there.
 PRODUCT_COPY_FILES += \
-    device/samsung/lt02wifi/rootdir/etc/ueventd.pxa988.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc
+    device/samsung/goyawifi/rootdir/etc/ueventd.pxa988.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc
 
 # The HIDL HALs (audio, graphics, sensors, ...) need the service managers, which Android 17
 # no longer installs by default.
@@ -193,6 +179,11 @@ PRODUCT_PACKAGES += \
     hwservicemanager \
     vndservicemanager
 
-# libraries the stock GPS blobs load from the vendor namespace
-PRODUCT_PACKAGES += \
-    libhardware_legacy.vendor
+# libperfmgr (power HAL) needs these two namespaces exported: without them its libraries are
+# built but not installed, and system_server hangs at boot waiting for IPower
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/google/interfaces \
+    hardware/google/pixel/power-libperfmgr
+
+# 1 GB / Cortex-A9: SystemUI misses the startup deadline during boot
+PRODUCT_PRODUCT_PROPERTIES += ro.hw_timeout_multiplier=3

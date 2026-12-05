@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# BoardConfig for Samsung Galaxy Tab 3 7.0 Wi-Fi (SM-T210 / lt02wifi)
+# BoardConfig for Samsung Galaxy Tab 3 Lite 7.0 (SM-T110 / goyawifi)
 # SoC: Marvell PXA986 (PXA988 family, dual Cortex-A9 r3p0)
 # Kernel: Linux 4.19.325 LTS
 
 # Bring-up switch (LT02_BRINGUP): SELinux permissive + insecure ADB while true
-include device/samsung/lt02wifi/bringup.mk
+include device/samsung/goyawifi/bringup.mk
 
-# LineageOS 20.0: vendor-lt02wifi still installs its ELF blobs (HALs, libs)
+# LineageOS 20.0: vendor-goyawifi still installs its ELF blobs (HALs, libs)
 # with PRODUCT_COPY_FILES. Allowed for bring-up; converting them to
 # cc_prebuilt_* modules is a follow-up.
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
@@ -27,8 +27,8 @@ TARGET_NO_RADIOIMAGE := true
 TARGET_USES_64_BIT_BINDER := true
 
 # Inline Kernel Build
-TARGET_KERNEL_SOURCE := kernel/samsung/lt02wifi
-TARGET_KERNEL_CONFIG := lt02wifi_android_defconfig
+TARGET_KERNEL_SOURCE := kernel/samsung/goyawifi
+TARGET_KERNEL_CONFIG := goyawifi_android_defconfig
 TARGET_KERNEL_ARCH := arm
 # A17 clang (r596125) builds a kernel that hangs 4.7 s into boot; keep the compiler 20.0 used.
 TARGET_KERNEL_CLANG_VERSION := r450784d
@@ -50,7 +50,7 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += LT02_XZ=/usr/bin/xz
 BUILD_BROKEN_DUP_SYSPROP := true
 # vendor/lineage would otherwise append LD=ld.lld after the flags above.
 KERNEL_CC := CC="clang" LD=$(LT02_KERNEL_GCC)ld.bfd
-TARGET_KERNEL_DTB := pxa986-samsung-lt02wifi.dtb
+TARGET_KERNEL_DTB := pxa986-samsung-goyawifi.dtb
 
 # Boot Image & Custom S-Boot FDT-Tail Packer
 BOARD_KERNEL_BASE := 0x10000000
@@ -64,22 +64,22 @@ ifeq ($(LT02_BRINGUP),true)
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 endif
 BOARD_CUSTOM_BOOTIMG := true
-BOARD_CUSTOM_BOOTIMG_MK := device/samsung/lt02wifi/bootimg/custom_bootimg.mk
+BOARD_CUSTOM_BOOTIMG_MK := device/samsung/goyawifi/bootimg/custom_bootimg.mk
 
-# Partitions (verified from the SM-T210 PIT via heimdall print-pit)
+# Partitions (verified from the SM-T110 PIT via heimdall print-pit)
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 TARGET_USES_MKE2FS := true
 TARGET_COPY_OUT_VENDOR := system/vendor
-BOARD_BOOTIMAGE_PARTITION_SIZE := 12582912
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 12582912
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1507852288
-BOARD_CACHEIMAGE_PARTITION_SIZE := 209715200
+BOARD_BOOTIMAGE_PARTITION_SIZE := 16777216
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 16777216
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1594884096
+BOARD_CACHEIMAGE_PARTITION_SIZE := 360710144
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 5775556608
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 5509201920
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 BOARD_FLASH_BLOCK_SIZE := 131072
-TARGET_RECOVERY_FSTAB := device/samsung/lt02wifi/rootdir/etc/fstab.pxa988
+TARGET_RECOVERY_FSTAB := device/samsung/goyawifi/rootdir/etc/fstab.pxa988
 
 # Graphics (Open-source Mesa3D etnaviv + gbm_gralloc + drm_hwcomposer in Phase 3)
 TARGET_SCREEN_WIDTH := 600
@@ -107,7 +107,7 @@ BOARD_USES_ALSA_AUDIO := true
 USE_XML_AUDIO_POLICY_CONF := 1
 
 # VINTF (Non-Treble Legacy Mode)
-DEVICE_MANIFEST_FILE := device/samsung/lt02wifi/manifest.xml
+DEVICE_MANIFEST_FILE := device/samsung/goyawifi/manifest.xml
 
 # Dexpreopt: Pre-optimize boot image, system server, and system apps
 WITH_DEXPREOPT := true
@@ -118,7 +118,7 @@ WITH_DEXPREOPT_DEBUG_INFO := false
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_EROFS_COMPRESSOR := lz4hc,9
 BOARD_EROFS_USE_LEGACY_COMPRESSION := true
-BOARD_EROFS_COMPRESS_HINTS := device/samsung/lt02wifi/erofs_compress_hints.txt
+BOARD_EROFS_COMPRESS_HINTS := device/samsung/goyawifi/erofs_compress_hints.txt
 
 # Charger (LPM off-mode charging) & Recovery UI pixel format
 BOARD_CHARGER_ENABLE_SUSPEND := true
@@ -127,12 +127,12 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_RECOVERY_DEFAULT_ROTATION := ROTATION_LEFT
 
 # SELinux
-BOARD_SEPOLICY_DIRS += device/samsung/lt02wifi/sepolicy
+BOARD_SEPOLICY_DIRS += device/samsung/goyawifi/sepolicy
 
 # Common Marvell PXA platform rules
 -include hardware/marvell/pxa-common/BoardConfigCommon.mk
 
-TARGET_OTA_ASSERT_DEVICE := lt02,lt02wifi
+TARGET_OTA_ASSERT_DEVICE := goya,goyawifi
 
 # Device props (PRODUCT_PROPERTY_OVERRIDES / PRODUCT_VENDOR_PROPERTIES) go to vendor/build.prop,
 # which loads after system/build.prop and overrides it (e.g. dalvik.vm.dex2oat-Xmx).

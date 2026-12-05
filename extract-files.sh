@@ -2,12 +2,12 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Pull the SM-T210 firmware listed in proprietary-files.txt and regenerate
-# vendor/samsung/lt02wifi with LineageOS extract_utils.
+# Pull the SM-T110 firmware listed in proprietary-files.txt and regenerate
+# vendor/samsung/goyawifi with LineageOS extract_utils.
 
 set -e
 
-DEVICE=lt02wifi
+DEVICE=goyawifi
 VENDOR=samsung
 
 MY_DIR="${BASH_SOURCE%/*}"

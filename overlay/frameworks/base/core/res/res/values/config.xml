@@ -8,7 +8,7 @@
     <!-- Use plain fade for screen on/off instead of electron-beam shader -->
     <bool name="config_animateScreenLights">true</bool>
 
-    <!-- SM-T210 has a GP2AP030 light sensor, but no 4.19 driver yet -->
+    <!-- SM-T110 has a GP2AP030 light sensor, but no 4.19 driver yet -->
     <bool name="config_automatic_brightness_available">false</bool>
     <integer name="config_screenBrightnessSettingMinimum">10</integer>
     <integer name="config_screenBrightnessSettingMaximum">255</integer>

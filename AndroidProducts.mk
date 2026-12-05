@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_lt02wifi.mk
+    $(LOCAL_DIR)/lineage_goyawifi.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_lt02wifi-userdebug \
-    lineage_lt02wifi-eng
+    lineage_goyawifi-userdebug \
+    lineage_goyawifi-eng

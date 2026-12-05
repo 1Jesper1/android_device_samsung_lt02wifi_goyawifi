@@ -3,7 +3,7 @@
 # Common init script for Marvell PXA988 / PXA986 (Linux 4.19)
 
 import /init.pxa988.usb.rc
-import /init.lt02wifi.rc
+import /init.goyawifi.rc
 
 # Android 17 prng_seeder hangs without /dev/hw_random; this SoC has no hardware RNG driver.
 on early-init
@@ -52,8 +52,8 @@ on post-fs-data
     mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
     mkdir /data/vendor/bluetooth 0770 bluetooth bluetooth
 
-    # Load SD8787 Wi-Fi & BT modules with EFS MAC provisioning
-    start vendor.lt02wifi-wifi-bt-setup
+    # Load SD8777 Wi-Fi & BT modules with EFS MAC provisioning
+    start vendor.goyawifi-wifi-bt-setup
 
     setprop vold.post_fs_data_done 1
 
@@ -97,7 +97,7 @@ service charger /charger
     seclabel u:r:charger:s0
     stdio_to_kmsg
 
-service vendor.lt02wifi-wifi-bt-setup /vendor/bin/init.lt02wifi.wifi_bt.sh
+service vendor.goyawifi-wifi-bt-setup /vendor/bin/init.goyawifi.wifi_bt.sh
     class main
     user root
     group root wifi bluetooth

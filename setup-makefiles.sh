@@ -2,11 +2,11 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Regenerate vendor/samsung/lt02wifi makefiles from proprietary-files.txt.
+# Regenerate vendor/samsung/goyawifi makefiles from proprietary-files.txt.
 
 set -e
 
-DEVICE=lt02wifi
+DEVICE=goyawifi
 VENDOR=samsung
 
 MY_DIR="${BASH_SOURCE%/*}"

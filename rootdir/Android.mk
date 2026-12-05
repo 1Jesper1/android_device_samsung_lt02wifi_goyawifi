@@ -26,10 +26,10 @@ LOCAL_MODULE_PATH := $(TARGET_ROOT_OUT)
 include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := init.lt02wifi.rc
+LOCAL_MODULE := init.goyawifi.rc
 LOCAL_MODULE_TAGS := optional
 LOCAL_MODULE_CLASS := ETC
-LOCAL_SRC_FILES := etc/init.lt02wifi.rc
+LOCAL_SRC_FILES := etc/init.goyawifi.rc
 LOCAL_MODULE_PATH := $(TARGET_ROOT_OUT)
 include $(BUILD_PREBUILT)
 
@@ -50,10 +50,10 @@ LOCAL_MODULE_PATH := $(TARGET_RECOVERY_ROOT_OUT)
 include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
-LOCAL_MODULE := init.lt02wifi.wifi_bt.sh
+LOCAL_MODULE := init.goyawifi.wifi_bt.sh
 LOCAL_MODULE_TAGS := optional
 LOCAL_MODULE_CLASS := EXECUTABLES
-LOCAL_SRC_FILES := bin/init.lt02wifi.wifi_bt.sh
+LOCAL_SRC_FILES := bin/init.goyawifi.wifi_bt.sh
 LOCAL_CHECK_ELF_FILES := false
 LOCAL_MODULE_PATH := $(TARGET_OUT_VENDOR_EXECUTABLES)
 include $(BUILD_PREBUILT)

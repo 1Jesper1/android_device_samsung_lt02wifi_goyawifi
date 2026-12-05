@@ -1,7 +1,7 @@
-# Android fstab file for Marvell PXA988 / Samsung lt02wifi SM-T210 (Linux 4.19)
+# Android fstab file for Marvell PXA988 / Samsung goyawifi SM-T110 (Linux 4.19)
 # LineageOS 20.0 (Android 13).
 #
-# SM-T210 partitions on mmcblk0 (GPT names, /dev/block/by-name is created from
+# SM-T110 partitions on mmcblk0 (GPT names, /dev/block/by-name is created from
 # androidboot.boot_devices):
 #   p6  = EFS
 #   p7  = PARAM
@@ -25,7 +25,6 @@
 /dev/block/by-name/EFS         /mnt/vendor/efs ext4 ro,nosuid,nodev,noload,barrier=1                         wait,nofail
 /dev/block/by-name/KERNEL      /boot        emmc    defaults                                                 defaults
 /dev/block/by-name/RECOVERY    /recovery    emmc    defaults                                                 defaults
-/dev/block/by-name/MISC        /misc        emmc    defaults                                                 defaults
 /devices/platform/soc/d4200000.axi/d4280000.sdh/mmc_host/mmc1*  auto  auto  defaults                             voldmanaged=sdcard1:auto
 /devices/platform/soc/d4200000.axi/d4208000.usb*                auto  auto  defaults                             voldmanaged=usbdisk:auto
 /dev/block/zram0               none         swap    defaults                                                 zramsize=536870912,max_comp_streams=2
