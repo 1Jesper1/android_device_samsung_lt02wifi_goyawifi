@@ -134,6 +134,9 @@ BOARD_SEPOLICY_DIRS += device/samsung/goyawifi/sepolicy
 
 TARGET_OTA_ASSERT_DEVICE := goya,goyawifi
 
+# One boot, system and recovery partition each: Android 17 defaults AB_OTA_UPDATER to true.
+AB_OTA_UPDATER := false
+
 # Device props (PRODUCT_PROPERTY_OVERRIDES / PRODUCT_VENDOR_PROPERTIES) go to vendor/build.prop,
 # which loads after system/build.prop and overrides it (e.g. dalvik.vm.dex2oat-Xmx).
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
