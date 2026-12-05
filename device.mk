@@ -198,3 +198,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     hardware/google/interfaces \
     hardware/google/pixel/power-libperfmgr
+
+# A cold boot on two cores and 1 GB can starve System UI past the stock 20 s service timeout.
+PRODUCT_PRODUCT_PROPERTIES += ro.hw_timeout_multiplier=3
