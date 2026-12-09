@@ -56,9 +56,11 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-service.software \
     android.hardware.security.keymint-service
 
-# USB ConfigFS
+# USB HAL: LineageOS basic HAL reports one fixed device-mode (UFP/sink) port.
+# The example HAL only scans /sys/class/typec (absent here), so UsbManager had
+# no ports, Settings saw DATA_ROLE_NONE and greyed out every USB option.
 PRODUCT_PACKAGES += \
-    android.hardware.usb-service.example
+    android.hardware.usb-service.basic
 
 # Camera app
 PRODUCT_PACKAGES += \
