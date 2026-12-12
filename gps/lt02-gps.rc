@@ -4,6 +4,8 @@ on boot
     chmod 0660 /dev/ttyS1
     chown gps gps /proc/driver/sirf
     chmod 0660 /proc/driver/sirf
+    # Power the chip: the blob only drives reset and on/off, never "on", so it is silent after a boot
+    write /proc/driver/sirf on
 
 # The KitKat SiRF blob needs SSL_ctrl and androidGetTid from libshim_gps.
 service vendor.gnss_service /vendor/bin/hw/android.hardware.gnss@1.0-service.lt02
