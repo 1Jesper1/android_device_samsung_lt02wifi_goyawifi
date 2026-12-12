@@ -1,0 +1,37 @@
+soong_namespace {
+}
+
+android_app_import {
+    name: "FDroid",
+    apk: "FDroid.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    enforce_uses_libs: false,
+}
+android_app_import {
+    name: "NewPipe",
+    apk: "NewPipe.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    enforce_uses_libs: false,
+}
+android_app_import {
+    name: "AuroraStore",
+    apk: "AuroraStore.apk",
+    presigned: true,
+    preprocessed: true,
+    product_specific: true,
+    enforce_uses_libs: false,
+}
+// Compressed JNI libs (unpacked by apps.mk), so the alignment check is skipped.
+android_app_import {
+    name: "VLC",
+    apk: "VLC.apk",
+    presigned: true,
+    preprocessed: true,
+    skip_preprocessed_apk_checks: true,
+    product_specific: true,
+    enforce_uses_libs: false,
+}

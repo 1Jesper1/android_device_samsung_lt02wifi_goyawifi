@@ -205,3 +205,5 @@ PRODUCT_VENDOR_PROPERTIES += \
 # No stretch overscroll (frameworks/base EdgeEffect): saves an offscreen redraw at list ends
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.config.no_stretch_overscroll=true
+
+$(call inherit-product, device/samsung/goyawifi/apps/apps.mk)
