@@ -5,21 +5,12 @@ ifeq ($(TARGET_DEVICE),goyawifi)
 include $(call all-makefiles-under,$(LOCAL_PATH))
 include hardware/marvell/pxa-common/Android.mk
 
-# Interruptible boot animation (see TARGET_BOOTANIMATION in BoardConfig.mk).
-# Source is vendor/lineage's generated zip at its fixed path.
-LT02_BOOTANIM_SRC := $(TARGET_OUT_INTERMEDIATES)/BOOTANIMATION/bootanimation.zip
-$(TARGET_BOOTANIMATION): $(LT02_BOOTANIM_SRC)
-	@echo "Building goyawifi bootanimation (interruptible parts)"
-	$(hide) rm -rf $(dir $@)work $@ && mkdir -p $(dir $@)work
-	$(hide) unzip -q $< -d $(dir $@)work
-	$(hide) sed -i -E 's/^c (.*part[1-4])$$/p \1/' $(dir $@)work/desc.txt
-	$(hide) cd $(dir $@)work && zip -qr0 $(abspath $@) .
-
 include $(CLEAR_VARS)
 LOCAL_MODULE := goyawifi_no_telephony
 LOCAL_MODULE_TAGS := optional
-LOCAL_OVERRIDES_PACKAGES := TeleService WAPPushManager
+# Wi-Fi only: drop com.android.phone and the SMS/MMS/telecom pieces (set below; LOCAL_OVERRIDES_PACKAGES is a no-op on phony packages)
 include $(BUILD_PHONY_PACKAGE)
+PACKAGES.goyawifi_no_telephony.OVERRIDES := TeleService TelephonyProvider MmsService WAPPushManager TelecomShim
 
 include $(CLEAR_VARS)
 LOCAL_MODULE := goyawifi_no_se

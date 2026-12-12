@@ -25,4 +25,11 @@
          (windowingMode=5) if the Lineage tablet overlay's desktop mode stays on. -->
     <bool name="config_isDesktopModeSupported">false</bool>
     <bool name="config_canInternalDisplayHostDesktops">false</bool>
+
+    <!-- On-screen navigation bar next to the hardware keys: gesture navigation needs one -->
+    <bool name="config_showNavigationBar">true</bool>
+
+    <!-- lt02/goya: wallpaper drawn 1:1 and not dimmed, so the composer can treat it as opaque and skip the stretch blit -->
+    <item name="config_wallpaperMaxScale" format="float" type="dimen">1.0</item>
+    <item name="config_wallpaperDimAmount" format="float" type="dimen">0</item>
 </resources>

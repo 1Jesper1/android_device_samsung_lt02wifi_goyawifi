@@ -19,7 +19,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.lmk.critical_upgrade=true \
     ro.lmk.upgrade_pressure=40 \
     ro.lmk.downgrade_pressure=60 \
-    ro.lmk.kill_heaviest_task=false
+    ro.lmk.kill_heaviest_task=false \
+    ro.lmk.lowmem_min_oom_score=1001
 
 # Package Manager / ART dexopt policy:
 # - Use speed-profile at install instead of LOS 14.1's "speed" (avoids slow AOT compiles
@@ -58,3 +59,16 @@ PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
 PRODUCT_DEX_PREOPT_BOOT_IMAGE_PROFILE_LOCATION := frameworks/base/boot/boot-image-profile.txt
 PRODUCT_ART_TARGET_INCLUDE_DEBUG_BUILD := false
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
+
+# Ported from lt02wifi (same SoC and GPU; not measured on the SM-T110).
+# CODA: copy-free YUV->RGBA on the 2D engine (needs the etnaviv MMU guard kernel)
+# Video: software-decoded YUV on the display overlay, two AV1 decoder threads
+PRODUCT_SYSTEM_PROPERTIES += \
+    debug.coda.blit.enable=1 \
+    debug.gralloc.yuv_cma=1 \
+    debug.dav1d.numthreads=2
+
+# Sample the colour under the nav bar every 2 s, not every 100 ms
+PRODUCT_SYSTEM_PROPERTIES += \
+    debug.sf.region_sampling_period_ns=2000000000 \
+    debug.sf.region_sampling_timer_timeout_ns=2000000000

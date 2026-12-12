@@ -49,9 +49,7 @@
             </routes>
         </module>
 
-        <!-- No A2DP module on 20.0 yet: audio.a2dp.default is APEX-only in
-             Android 13; Bluetooth audio needs audio.bluetooth.default and
-             the Bluetooth audio HAL. -->
+        <xi:include href="bluetooth_audio_policy_configuration.xml"/>
         <xi:include href="usb_audio_policy_configuration.xml"/>
         <xi:include href="r_submix_audio_policy_configuration.xml"/>
     </modules>

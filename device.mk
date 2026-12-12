@@ -58,7 +58,7 @@ PRODUCT_PACKAGES += \
 
 # USB ConfigFS
 PRODUCT_PACKAGES += \
-    android.hardware.usb-service.example
+    android.hardware.usb-service.basic
 
 # Camera app
 PRODUCT_PACKAGES += \
@@ -149,7 +149,7 @@ PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
 
 # Android 13's Bluetooth app enables a profile only if its sysprop is set.
-# No A2DP/AVRCP/HFP: no Bluetooth audio HAL (see STATUS.md).
+# A2DP/AVRCP: see the Bluetooth audio block below. No HFP.
 PRODUCT_VENDOR_PROPERTIES += \
     bluetooth.profile.gatt.enabled=true \
     bluetooth.profile.hid.host.enabled=true \
@@ -187,3 +187,21 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # 1 GB / Cortex-A9: SystemUI misses the startup deadline during boot
 PRODUCT_PRODUCT_PROPERTIES += ro.hw_timeout_multiplier=3
+
+# Bluetooth music (A2DP), software encoding: AIDL Bluetooth audio provider
+# (loaded by the audio HAL service, brings its own VINTF fragment) and
+# audio.bluetooth.default.
+PRODUCT_PACKAGES += \
+    android.hardware.bluetooth.audio-impl \
+    audio.bluetooth.default
+
+PRODUCT_COPY_FILES += \
+    frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration.xml
+
+PRODUCT_VENDOR_PROPERTIES += \
+    bluetooth.profile.a2dp.source.enabled=true \
+    bluetooth.profile.avrcp.target.enabled=true
+
+# No stretch overscroll (frameworks/base EdgeEffect): saves an offscreen redraw at list ends
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.config.no_stretch_overscroll=true

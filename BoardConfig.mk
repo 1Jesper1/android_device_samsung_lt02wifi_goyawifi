@@ -132,7 +132,7 @@ BOARD_SEPOLICY_DIRS += device/samsung/goyawifi/sepolicy
 # Common Marvell PXA platform rules
 -include hardware/marvell/pxa-common/BoardConfigCommon.mk
 
-TARGET_OTA_ASSERT_DEVICE := goya,goyawifi
+TARGET_OTA_ASSERT_DEVICE := goya,goyawifi,goya3g
 
 # One boot, system and recovery partition each: Android 17 defaults AB_OTA_UPDATER to true.
 AB_OTA_UPDATER := false
@@ -152,3 +152,10 @@ BOARD_ROOT_EXTRA_FOLDERS += metadata
 
 # Backlight node is vx5b3d-backlight: not in the light HAL name list, so let it scan
 $(call soong_config_set_bool,lineagelight,scan_for_backlight_devices,true)
+
+# Boot animation: four quarter-turn steps at 2 fps, interruptible, no outro.
+# On the SM-T210 (same screen and GPU) this boots ~28 s faster than the stock
+# 60 fps one; not measured on this device. Made with
+# bootanimation/make-bootanim.py. Path is relative to the top of the tree. The
+# zip is not a declared build input: after changing it, delete the built copy.
+TARGET_BOOTANIMATION := device/samsung/goyawifi/bootanimation/bootanimation.zip
