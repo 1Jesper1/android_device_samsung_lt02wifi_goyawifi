@@ -221,3 +221,5 @@ PRODUCT_COPY_FILES += \
 PRODUCT_VENDOR_PROPERTIES += \
     bluetooth.profile.a2dp.source.enabled=true \
     bluetooth.profile.avrcp.target.enabled=true
+
+$(call inherit-product, device/samsung/lt02wifi/apps/apps.mk)
