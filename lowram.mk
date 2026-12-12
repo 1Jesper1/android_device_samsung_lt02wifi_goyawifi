@@ -66,3 +66,8 @@ PRODUCT_SYSTEM_PROPERTIES += \
     debug.coda.blit.enable=1 \
     debug.gralloc.yuv_cma=1 \
     debug.dav1d.numthreads=2
+
+# Sample the colour under the nav bar every 2 s, not every 100 ms: HEVC 720p 9.4-10 -> 15-16 fps
+PRODUCT_SYSTEM_PROPERTIES += \
+    debug.sf.region_sampling_period_ns=2000000000 \
+    debug.sf.region_sampling_timer_timeout_ns=2000000000
