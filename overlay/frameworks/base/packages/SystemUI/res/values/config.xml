@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- lt02: no window blur on this GPU (low_ram: isHighEndGfx() is false), but with this
+         true NotificationShadeDepthController still posts a blur/zoom SurfaceControl
+         transaction (SyncRtSurfaceTransactionApplier) on every shade frame and runs the
+         lockscreen zoom-out flows. false returns early in scheduleUpdate(). -->
+    <bool name="config_supportBlurredWallpaper">false</bool>
+</resources>

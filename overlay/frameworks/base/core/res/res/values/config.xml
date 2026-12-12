@@ -25,4 +25,16 @@
          (windowingMode=5) if the Lineage tablet overlay's desktop mode stays on. -->
     <bool name="config_isDesktopModeSupported">false</bool>
     <bool name="config_canInternalDisplayHostDesktops">false</bool>
+
+    <!-- On-screen navigation bar next to the hardware keys: gesture navigation needs one -->
+    <bool name="config_showNavigationBar">true</bool>
+
+    <!-- lt02: wallpaper drawn 1:1. The default 1.10 keeps the wallpaper layer scaled at all
+         times, so the composer (etna2d) does a stretch blit of it in every frame. -->
+    <item name="config_wallpaperMaxScale" format="float" type="dimen">1.0</item>
+
+    <!-- lt02: no default wallpaper dim. 0.05 sets the wallpaper layer alpha to 0.95, so the
+         composer cannot treat it as opaque: it clears the full screen and alpha-blends the
+         wallpaper on every composition. -->
+    <item name="config_wallpaperDimAmount" format="float" type="dimen">0</item>
 </resources>

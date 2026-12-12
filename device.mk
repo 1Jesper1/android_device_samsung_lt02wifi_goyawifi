@@ -43,6 +43,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     wifi.interface=wlan0 \
     ro.config.zram=true
 
+# No stretch overscroll (frameworks/base EdgeEffect): saves an offscreen redraw at list ends
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.config.no_stretch_overscroll=true
+
 # Low-RAM, ART/dexopt, LMKD, and Dalvik heap optimizations (~962 MiB usable RAM + 96 MiB CMA)
 $(call inherit-product, device/samsung/lt02wifi/lowram.mk)
 

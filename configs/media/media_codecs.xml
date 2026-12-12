@@ -14,30 +14,30 @@
     <Decoders>
         <!-- Chips&Media CODA7542 Hardware Video Decoders (/dev/video2 coda-decoder) -->
         <MediaCodec name="OMX.marvell.video.decoder.avc" type="video/avc">
-            <Limit name="size" min="176x144" max="1920x1088" /><!-- lt02: 1080p hardware decode tested 2026-12-12 (64 KB etnaviv guard zone), no fault/hang -->
+            <Limit name="size" min="176x144" max="1920x1088" /><!-- lt02: 1080p listed, rate capped at 720p30 -->
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />
-            <Limit name="blocks-per-second" min="1" max="489600" />
+            <Limit name="blocks-per-second" min="1" max="108000" />
             <Limit name="bitrate" range="1-20000000" />
             <Limit name="concurrent-instances" max="4" />
             <Feature name="adaptive-playback" />
         </MediaCodec>
 
         <MediaCodec name="OMX.marvell.video.decoder.mpeg4" type="video/mp4v-es">
-            <Limit name="size" min="176x144" max="1280x720" /><!-- lt02: 1920x1088 after a 1080p test with the CODA work buffer fix -->
+            <Limit name="size" min="176x144" max="1920x1088" /><!-- lt02: 1080p listed, rate capped at 720p30 -->
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />
-            <Limit name="blocks-per-second" min="1" max="244800" />
+            <Limit name="blocks-per-second" min="1" max="108000" />
             <Limit name="bitrate" range="1-20000000" />
             <Limit name="concurrent-instances" max="4" />
             <Feature name="adaptive-playback" />
         </MediaCodec>
 
         <MediaCodec name="OMX.marvell.video.decoder.mpeg2" type="video/mpeg2">
-            <Limit name="size" min="176x144" max="1280x720" /><!-- lt02: 1920x1088 after a 1080p test with the CODA work buffer fix -->
+            <Limit name="size" min="176x144" max="1920x1088" /><!-- lt02: 1080p listed, rate capped at 720p30 -->
             <Limit name="alignment" value="2x2" />
             <Limit name="block-size" value="16x16" />
-            <Limit name="blocks-per-second" min="1" max="244800" />
+            <Limit name="blocks-per-second" min="1" max="108000" />
             <Limit name="bitrate" range="1-20000000" />
             <Limit name="concurrent-instances" max="4" />
             <Feature name="adaptive-playback" />

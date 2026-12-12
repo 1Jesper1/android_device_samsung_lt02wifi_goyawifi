@@ -152,3 +152,9 @@ BOARD_ROOT_EXTRA_FOLDERS += metadata
 
 # Backlight node is vx5b3d-backlight: not in the light HAL name list, so let it scan
 $(call soong_config_set_bool,lineagelight,scan_for_backlight_devices,true)
+
+# Boot animation: the stock 60 fps one cost ~28 s of boot on this GPU (102 s vs
+# 74 s). Four quarter-turn steps at 2 fps, interruptible, no outro. Made with
+# bootanimation/make-bootanim.py. Path is relative to the top of the tree. The
+# zip is not a declared build input: after changing it, delete the built copy.
+TARGET_BOOTANIMATION := device/samsung/lt02wifi/bootanimation/bootanimation.zip
