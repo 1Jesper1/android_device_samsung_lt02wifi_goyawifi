@@ -4,7 +4,7 @@
 draws everything in software, so WebGL never shows. The 4-byte store is replaced by nop.w.
 2. (--webgl) Block list rule 76 disables WebGL on Android without GPU reset notification. Its feature
 count is set to 0; rules 96/108 (no GPU raster / accelerated 2D canvas on Vivante) stay in force.
-A GPU reset cannot be recovered from, so use this for test builds only.
+Needs the robust Mesa and the GPU reset kernel, so a hung shader only loses the context.
 Usage: python -I patch-webview-es2.py [--webgl] in.apk out.apk   (then sign out.apk again)
 """
 import hashlib, struct, sys, zipfile, zlib
