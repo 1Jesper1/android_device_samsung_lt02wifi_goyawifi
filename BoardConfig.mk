@@ -132,7 +132,7 @@ BOARD_SEPOLICY_DIRS += device/samsung/lt02wifi/sepolicy
 # Common Marvell PXA platform rules
 -include hardware/marvell/pxa-common/BoardConfigCommon.mk
 
-TARGET_OTA_ASSERT_DEVICE := lt02,lt02wifi
+TARGET_OTA_ASSERT_DEVICE := lt02,lt02wifi,lt023g
 
 # One boot, system and recovery partition each: Android 17 defaults AB_OTA_UPDATER to true.
 AB_OTA_UPDATER := false
