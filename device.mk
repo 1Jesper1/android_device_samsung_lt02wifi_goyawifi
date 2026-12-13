@@ -20,16 +20,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Bring-up switch (LT02_BRINGUP), shared with BoardConfig.mk
 include device/samsung/lt02wifi/bringup.mk
 
-# Bring-up only: unauthenticated ADB, enabled on USB by default. Otherwise the
-# LineageOS build type decides ro.adb.secure, and the build system already
-# enables ADB by default on debuggable (eng/userdebug) builds.
-ifeq ($(LT02_BRINGUP),true)
-PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
-    ro.adb.secure=0
-
-PRODUCT_PROPERTY_OVERRIDES += \
-    persist.sys.usb.config=adb
-endif
+# ADB: left to the LineageOS defaults (off until enabled in Developer options,
+# and each computer must be allowed on the tablet).
 
 # System properties
 PRODUCT_PROPERTY_OVERRIDES += \
