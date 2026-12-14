@@ -49,7 +49,7 @@ on post-fs
 
     # Load CODA7542 VPU driver (/dev/video[1-4]) once /vendor/firmware is available
     insmod /vendor/lib/modules/v4l2-mem2mem.ko
-    insmod /vendor/lib/modules/coda.ko
+    insmod /vendor/lib/modules/coda.ko disable_tiling=1
 
 on post-fs-data
     mkdir /data/vendor/wifi 0770 wifi wifi
