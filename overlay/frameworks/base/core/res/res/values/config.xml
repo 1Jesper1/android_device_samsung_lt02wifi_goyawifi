@@ -32,4 +32,7 @@
     <!-- lt02/goya: wallpaper drawn 1:1 and not dimmed, so the composer can treat it as opaque and skip the stretch blit -->
     <item name="config_wallpaperMaxScale" format="float" type="dimen">1.0</item>
     <item name="config_wallpaperDimAmount" format="float" type="dimen">0</item>
+    <!-- lt02/goya (1 GB): smaller, 16-bit Recents task snapshots -->
+    <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.6</item>
+    <bool name="config_use16BitTaskSnapshotPixelFormat">true</bool>
 </resources>

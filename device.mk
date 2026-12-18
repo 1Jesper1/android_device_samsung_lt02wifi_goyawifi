@@ -199,3 +199,14 @@ PRODUCT_SYSTEM_PROPERTIES += \
     ro.config.no_stretch_overscroll=true
 
 $(call inherit-product, device/samsung/goyawifi/apps/apps.mk)
+
+# GPS (Marvell 88L2000): wrapper and gnss service are built from device/samsung/lt02wifi/gps; blobs and shim in vendor/samsung/goyawifi
+PRODUCT_PACKAGES += \
+    gps.pxa988 \
+    android.hardware.gnss@1.0-impl \
+    android.hardware.gnss@1.0-service.lt02 \
+    libhardware_legacy.vendor
+
+PRODUCT_COPY_FILES += \
+    device/samsung/goyawifi/gps/lt02-gps.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/lt02-gps.rc \
+    frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml

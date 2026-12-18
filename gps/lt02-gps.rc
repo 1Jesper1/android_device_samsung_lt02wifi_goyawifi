@@ -1,0 +1,19 @@
+# Marvell GPS (SM-T110): the HAL downloads its firmware over ttyS1 and drives /proc/driver/sirf itself
+on post-fs-data
+    mkdir /data/system/gps 0771 gps system
+
+on boot
+    chown gps gps /dev/ttyS1
+    chmod 0660 /dev/ttyS1
+    chown gps gps /proc/driver/sirf
+    chmod 0660 /proc/driver/sirf
+    write /proc/driver/sirf on
+
+# The Marvell blob needs androidGetTid and SSL_* from libshim_gps_mrvl.
+service vendor.gnss_service /vendor/bin/hw/android.hardware.gnss@1.0-service.lt02
+    override
+    interface android.hardware.gnss@1.0::IGnss default
+    class hal
+    user gps
+    group system gps radio
+    setenv LD_PRELOAD /vendor/lib/libshim_gps_mrvl.so

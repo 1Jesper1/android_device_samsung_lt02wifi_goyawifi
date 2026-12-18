@@ -15,6 +15,11 @@ on early-init
     symlink /dev/block/mmcblk0p16 /dev/block/platform/sdhci-pxav3.2/by-name/USER
 
 on boot
+    # kernel has no uclamp: without weights top-app gets no more CPU than background
+    write /dev/cpuctl/top-app/cpu.shares 10240
+    write /dev/cpuctl/foreground/cpu.shares 2048
+    write /dev/cpuctl/background/cpu.shares 128
+    write /dev/cpuctl/system-background/cpu.shares 256
     # Start wpa_supplicant without a pre-bound -i wlan0 so ISupplicant
     # addInterface() creates and registers wlan0 cleanly on demand.
 service wpa_supplicant /vendor/bin/hw/wpa_supplicant \

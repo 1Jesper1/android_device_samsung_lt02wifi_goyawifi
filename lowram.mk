@@ -66,9 +66,22 @@ PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 PRODUCT_SYSTEM_PROPERTIES += \
     debug.coda.blit.enable=1 \
     debug.gralloc.yuv_cma=1 \
+    debug.coda.yuv=1 \
+    debug.coda.dmabuf=1 \
     debug.dav1d.numthreads=2
 
 # Sample the colour under the nav bar every 2 s, not every 100 ms
 PRODUCT_SYSTEM_PROPERTIES += \
     debug.sf.region_sampling_period_ns=2000000000 \
     debug.sf.region_sampling_timer_timeout_ns=2000000000
+
+# Fully compile the everyday apps (soong otherwise only verifies them).
+PRODUCT_DEXPREOPT_SPEED_APPS += Settings LatinIME Glimpse Jelly Aperture DeskClock DocumentsUI
+
+# No predictive back (read by WindowOnBackInvokedDispatcher and BackNavigationController)
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.wm.debug.predictive_back=0
+
+# Zero-copy video: composer reuses UI layers (720p60 25 -> 63 fps)
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.hwc.reuse_ui=1
