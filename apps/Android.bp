@@ -35,3 +35,12 @@ android_app_import {
     product_specific: true,
     enforce_uses_libs: false,
 }
+android_app_import {
+    name: "Magisk",
+    apk: "Magisk.apk",
+    presigned: true,
+    preprocessed: true,
+    skip_preprocessed_apk_checks: true,
+    product_specific: true,
+    enforce_uses_libs: false,
+}

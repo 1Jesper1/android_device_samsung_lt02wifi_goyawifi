@@ -13,6 +13,8 @@
 #include <hardware/hardware.h>
 #include <log/log.h>
 #include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 
 #define BLOB "/vendor/lib/hw/gps.sirf.so"
@@ -113,11 +115,73 @@ static void wrapper_cleanup(void) {
     real_cleanup();
 }
 
+/*
+ * The Marvell (T110) HAL passes NMEA sentences that are not NUL terminated, which
+ * aborts the HIDL service (hidl_string check). Pass on a terminated copy.
+ */
+static gps_nmea_callback real_nmea_cb;
+
+static void wrapper_nmea(GpsUtcTime timestamp, const char *nmea, int length) {
+    char buf[256];
+
+    if (length < 0) return;
+    if (length > (int)sizeof(buf) - 1) length = sizeof(buf) - 1;
+    memcpy(buf, nmea, length);
+    buf[length] = '\0';
+    real_nmea_cb(timestamp, buf, length);
+}
+
+static gps_sv_status_callback real_sv_cb;
+
+/*
+ * The Marvell (T110) HAL reports a longer GpsSvStatus: 32 entries of 24 bytes (one extra word
+ * per entry), 788 bytes in all. Repack it into the standard 20-byte layout.
+ */
+#define MRVL_SV_STATUS_SIZE 788
+#define MRVL_SV_ENTRY 24
+
+static void wrapper_sv(GpsSvStatus *st) {
+    static int logged;
+    const unsigned char *raw = (const unsigned char *)st;
+    GpsSvStatus out;
+    uint32_t w[6];
+    int i, n;
+
+    if (st->size != MRVL_SV_STATUS_SIZE) {
+        real_sv_cb(st);
+        return;
+    }
+    memset(&out, 0, sizeof(out));
+    out.size = sizeof(out);
+    n = st->num_svs;
+    if (n < 0) n = 0;
+    if (n > GPS_MAX_SVS) n = GPS_MAX_SVS;
+    for (i = 0; i < n; i++) {
+        memcpy(w, raw + 8 + i * MRVL_SV_ENTRY, sizeof(w));
+        if (logged < 4) {
+            ALOGI("sv[%d] raw %08x %08x %08x %08x %08x %08x", i, w[0], w[1], w[2], w[3], w[4], w[5]);
+            logged++;
+        }
+        out.sv_list[i].size = sizeof(GpsSvInfo);
+        out.sv_list[i].prn = (int)w[1];
+        memcpy(&out.sv_list[i].snr, &w[2], 4);
+        memcpy(&out.sv_list[i].elevation, &w[3], 4);
+        memcpy(&out.sv_list[i].azimuth, &w[4], 4);
+    }
+    out.num_svs = n;
+    memcpy(&out.ephemeris_mask, raw + 8 + GPS_MAX_SVS * MRVL_SV_ENTRY, 12);
+    real_sv_cb(&out);
+}
+
 static int wrapper_init(GpsCallbacks *callbacks) {
     size_t size = offsetof(GpsCallbacks, set_system_info_cb);
 
     memcpy(&kitkat_callbacks, callbacks, size);
     kitkat_callbacks.size = size;
+    real_nmea_cb = callbacks->nmea_cb;
+    if (real_nmea_cb) kitkat_callbacks.nmea_cb = wrapper_nmea;
+    real_sv_cb = callbacks->sv_status_cb;
+    if (real_sv_cb) kitkat_callbacks.sv_status_cb = wrapper_sv;
     int rc = real_init(&kitkat_callbacks);
 
     if (rc == 0) {
@@ -155,7 +219,9 @@ static int gps_wrapper_open(const hw_module_t *module, const char *name,
                                    "android_set_application_target_sdk_version");
     if (set_sdk) set_sdk(22);
 
-    if (!dlopen(SHIM, RTLD_NOW | RTLD_GLOBAL)) {
+    /* T110 (Marvell) ships its own shim under another name; T210 uses the common one */
+    if (!dlopen("libshim_gps_mrvl.so", RTLD_NOW | RTLD_GLOBAL) &&
+        !dlopen(SHIM, RTLD_NOW | RTLD_GLOBAL)) {
         ALOGE("%s: %s", SHIM, dlerror());
         return -ENOENT;
     }

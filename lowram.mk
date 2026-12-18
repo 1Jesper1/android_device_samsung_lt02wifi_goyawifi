@@ -54,6 +54,9 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 # Build-time ART / dexpreopt optimizations (reduces /system & RAM footprint)
 PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
+
+# Apps without a baseline profile are preopted as "verify" (interpreter + JIT on 2 slow cores). Settings fling p50 53->32 ms when compiled to speed (12-15 test).
+PRODUCT_DEXPREOPT_SPEED_APPS += Settings LatinIME Glimpse Jelly Aperture DeskClock DocumentsUI
 PRODUCT_ALWAYS_PREOPT_EXTRACTED_APK := true
 PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
 PRODUCT_DEX_PREOPT_BOOT_IMAGE_PROFILE_LOCATION := frameworks/base/boot/boot-image-profile.txt
@@ -65,9 +68,19 @@ PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 PRODUCT_SYSTEM_PROPERTIES += \
     debug.coda.blit.enable=1 \
     debug.gralloc.yuv_cma=1 \
+    debug.coda.yuv=1 \
+    debug.coda.dmabuf=1 \
     debug.dav1d.numthreads=2
 
 # Sample the colour under the nav bar every 2 s, not every 100 ms: HEVC 720p 9.4-10 -> 15-16 fps
 PRODUCT_SYSTEM_PROPERTIES += \
     debug.sf.region_sampling_period_ns=2000000000 \
     debug.sf.region_sampling_timer_timeout_ns=2000000000
+
+# No predictive back (read by WindowOnBackInvokedDispatcher and BackNavigationController)
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.wm.debug.predictive_back=0
+
+# Zero-copy video: composer reuses UI layers (720p60 25 -> 63 fps)
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.hwc.reuse_ui=1
