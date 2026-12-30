@@ -215,3 +215,6 @@ PRODUCT_VENDOR_PROPERTIES += \
     bluetooth.profile.avrcp.target.enabled=true
 
 $(call inherit-product, device/samsung/lt02wifi/apps/apps.mk)
+
+# Window blur: possible, but off until the user turns it on in Settings (scripts/lt02-blur-build.sh)
+PRODUCT_VENDOR_PROPERTIES += ro.surface_flinger.supports_background_blur=1 debug.renderengine.keep_blur_radius=34
