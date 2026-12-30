@@ -84,3 +84,7 @@ PRODUCT_SYSTEM_PROPERTIES += \
 # Zero-copy video: composer reuses UI layers (720p60 25 -> 63 fps)
 PRODUCT_VENDOR_PROPERTIES += \
     vendor.hwc.reuse_ui=1
+
+# Rotated/flipped YUV video on the 2D engine instead of the GPU (etna2d_compositor)
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.hwc.etna2d_yuv=false

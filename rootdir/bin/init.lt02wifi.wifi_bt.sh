@@ -4,6 +4,17 @@
 # Load Marvell SD8787 Wi-Fi (mwifiex_sdio) and Bluetooth (btmrvl_sdio) modules
 # with MAC addresses provisioned from /efs.
 
+# Linux 7.3 test kernel: its own modules, and the video decoder is loaded here too
+MODDIR=/vendor/lib/modules
+case "$(uname -r)" in
+    7.3*)
+        MODDIR=/vendor/lib/modules/k73
+        insmod $MODDIR/v4l2-mem2mem.ko
+        insmod $MODDIR/v4l2-jpeg.ko
+        insmod $MODDIR/coda-vpu.ko disable_tiling=1
+        ;;
+esac
+
 WIFI_CACHE=/data/vendor/wifi/mac.info
 BT_CACHE=/data/vendor/bluetooth/bt_addr
 WPA_CONF=/data/vendor/wifi/wpa/wpa_supplicant.conf
@@ -65,8 +76,8 @@ echo on > /sys/devices/platform/soc/d4200000.axi/d4280800.sdh/power/control
 # Load Wi-Fi driver (downloads mrvl/sd8787_uapsta.bin; the SM-T210 stock
 # WlanCalData_ext.conf is not in mwifiex cal_data format, so none is passed)
 # Auto deep sleep off: the firmware does not wake from it (Firmware wakeup failed)
-insmod /vendor/lib/modules/mwifiex.ko disable_auto_ds=1
-insmod /vendor/lib/modules/mwifiex_sdio.ko
+insmod $MODDIR/mwifiex.ko disable_auto_ds=1
+insmod $MODDIR/mwifiex_sdio.ko
 
 # rfkill0 is created by the mwifiex probe, so setting its ownership in the
 # early init boot action is too soon. Grant the Wi-Fi HAL access now.
@@ -139,5 +150,5 @@ fi
 
 # Load Bluetooth driver (shares combo firmware loaded by mwifiex_sdio)
 # Power save off: the SD8787 does not wake from it
-insmod /vendor/lib/modules/btmrvl.ko bdaddr="$BT_MAC" psmode=0
-insmod /vendor/lib/modules/btmrvl_sdio.ko
+insmod $MODDIR/btmrvl.ko bdaddr="$BT_MAC" psmode=0
+insmod $MODDIR/btmrvl_sdio.ko

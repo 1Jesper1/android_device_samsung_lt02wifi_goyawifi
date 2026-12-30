@@ -15,7 +15,7 @@
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
       "Values": [
         "1066000",
-        "1204666"
+        "1205000"
       ],
       "DefaultIndex": 1,
       "ResetOnInit": true

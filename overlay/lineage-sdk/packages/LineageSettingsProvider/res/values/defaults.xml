@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Blur off until the user turns it on (Lineage writes this on first boot, default 0) -->
+    <integer name="def_disable_window_blurs">1</integer>
+</resources>

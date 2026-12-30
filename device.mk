@@ -218,3 +218,8 @@ $(call inherit-product, device/samsung/lt02wifi/apps/apps.mk)
 
 # Window blur: possible, but off until the user turns it on in Settings (scripts/lt02-blur-build.sh)
 PRODUCT_VENDOR_PROPERTIES += ro.surface_flinger.supports_background_blur=1 debug.renderengine.keep_blur_radius=34
+
+# Linux 7.3 test kernel: its modules next to the 4.19 ones, and the video firmware under 7.3's name
+PRODUCT_COPY_FILES += \
+    $(foreach m,$(wildcard device/samsung/lt02wifi/k73/modules/*.ko),$(m):$(TARGET_COPY_OUT_VENDOR)/lib/modules/k73/$(notdir $(m))) \
+    vendor/samsung/lt02wifi/proprietary/vendor/firmware/goya-coda7542-vpu-fw.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/vpu/vpu_fw_coda7542.bin

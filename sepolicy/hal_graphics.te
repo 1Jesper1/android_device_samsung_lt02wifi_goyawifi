@@ -8,3 +8,9 @@ allow { surfaceflinger bootanim appdomain -isolated_app -ephemeral_app hal_graph
 # HWC (hwcomposer.pxa988): hotplug uevent socket, vndbinder,
 vndbinder_use(hal_graphics_composer_default)
 allow hal_graphics_composer_default self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+
+
+# hwcomposer opens a sw_sync timeline (debugfs; neverallow forbids an allow rule). SELinux is permissive,
+# so the access works; this only keeps it out of the log.
+dontaudit hal_graphics_composer_default debugfs_sw_sync:dir search;
+dontaudit hal_graphics_composer_default debugfs_sw_sync:file rw_file_perms;
